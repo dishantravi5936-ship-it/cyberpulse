@@ -1,0 +1,76 @@
+table vw_pipeline_health_latest
+
+	column source_code
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: source_code
+
+	column source_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_name
+
+	column run_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column last_run_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: last_run_status
+
+	column started_at_utc
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: started_at_utc
+
+	column finished_at_utc
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: finished_at_utc
+
+	column records_received
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: records_received
+
+	column records_inserted
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: records_inserted
+
+	column records_updated
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: records_updated
+
+	column records_rejected
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: records_rejected
+
+	column duration_ms
+		dataType: int64
+		summarizeBy: average
+		sourceColumn: duration_ms
+
+	column error_message
+		dataType: string
+		summarizeBy: none
+		sourceColumn: error_message
+
+	column last_successful_sync_utc
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: last_successful_sync_utc
+
+	partition vw_pipeline_health_latest = m
+		mode: directQuery
+		source =
+			let
+			    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+			    public_vw_pipeline_health_latest = Source{[Schema="public",Item="vw_pipeline_health_latest"]}[Data]
+			in
+			    public_vw_pipeline_health_latest

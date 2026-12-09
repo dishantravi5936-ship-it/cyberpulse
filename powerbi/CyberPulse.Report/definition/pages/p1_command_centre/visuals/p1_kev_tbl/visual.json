@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p1_kev_tbl",
+  "position": {
+    "x": 1284,
+    "y": 666,
+    "z": 1000,
+    "height": 390,
+    "width": 612
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_kev_vulnerability_summary"
+                    }
+                  },
+                  "Property": "cve_id"
+                }
+              },
+              "queryRef": "vw_kev_vulnerability_summary.cve_id",
+              "nativeQueryRef": "cve_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_kev_vulnerability_summary"
+                    }
+                  },
+                  "Property": "vendor_project"
+                }
+              },
+              "queryRef": "vw_kev_vulnerability_summary.vendor_project",
+              "nativeQueryRef": "vendor_project"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_kev_vulnerability_summary"
+                    }
+                  },
+                  "Property": "product"
+                }
+              },
+              "queryRef": "vw_kev_vulnerability_summary.product",
+              "nativeQueryRef": "product"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_kev_vulnerability_summary"
+                    }
+                  },
+                  "Property": "date_added"
+                }
+              },
+              "queryRef": "vw_kev_vulnerability_summary.date_added",
+              "nativeQueryRef": "date_added"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_kev_vulnerability_summary"
+                    }
+                  },
+                  "Property": "known_ransomware_campaign_use"
+                }
+              },
+              "queryRef": "vw_kev_vulnerability_summary.known_ransomware_campaign_use",
+              "nativeQueryRef": "known_ransomware_campaign_use"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Recent CISA KEV Additions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

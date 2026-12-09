@@ -1,0 +1,62 @@
+table vw_unique_indicators
+
+	column indicator_id
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: indicator_id
+
+	column indicator_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: indicator_type
+
+	column defanged_value
+		dataType: string
+		summarizeBy: none
+		sourceColumn: defanged_value
+
+	column first_seen_utc
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: first_seen_utc
+
+	column last_seen_utc
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: last_seen_utc
+
+	column approx_infra_country_iso
+		dataType: string
+		summarizeBy: none
+		sourceColumn: approx_infra_country_iso
+
+	column approx_infra_country
+		dataType: string
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: approx_infra_country
+
+	column approx_infra_asn_org
+		dataType: string
+		summarizeBy: none
+		sourceColumn: approx_infra_asn_org
+
+	column source_record_count
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: source_record_count
+
+	column observation_count
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: observation_count
+
+	partition vw_unique_indicators = m
+		mode: directQuery
+		source =
+			let
+			    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+			    public_vw_unique_indicators = Source{[Schema="public",Item="vw_unique_indicators"]}[Data]
+			in
+			    public_vw_unique_indicators

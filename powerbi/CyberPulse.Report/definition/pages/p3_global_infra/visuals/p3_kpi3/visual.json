@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p3_kpi3",
+  "position": {
+    "x": 1264,
+    "y": 24,
+    "z": 1000,
+    "height": 120,
+    "width": 632
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Observations Logged"
+                }
+              },
+              "queryRef": "_Measures.Total Observations Logged",
+              "nativeQueryRef": "Total Observations Logged"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total Observations Logged'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

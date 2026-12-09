@@ -1,0 +1,45 @@
+# Secrets & Credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+pgpass.conf
+secrets/
+
+# Python Virtual Environments & Caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local Data & Threat Feed Caches (never commit raw IOC dumps or GeoIP DBs)
+data/raw/
+data/staging/
+*.mmdb
+*.sqlite
+*.db
+
+# Power BI Local Caches, Binaries & Sensitive PBIP Artifacts
+*.pbix
+*.pbit
+.pbi/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+**/SecurityBindings.json
+
+# Logs & OS Artifacts
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Upstream reference clones & isolated sandbox environments
+upstream/
+sandbox/

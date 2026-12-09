@@ -1,0 +1,59 @@
+table dim_date
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: full_date
+
+	column year_num
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year_num
+
+	column quarter_num
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+	column month_num
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column day_of_month
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column day_of_week
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column iso_week
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: iso_week
+
+	partition dim_date = m
+		mode: directQuery
+		source =
+			let
+			    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+			    public_dim_date = Source{[Schema="public",Item="dim_date"]}[Data]
+			in
+			    public_dim_date

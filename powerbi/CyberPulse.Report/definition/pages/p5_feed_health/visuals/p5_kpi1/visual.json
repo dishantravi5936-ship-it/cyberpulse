@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p5_kpi1",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 1000,
+    "height": 120,
+    "width": 600
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Feed Health Summary"
+                }
+              },
+              "queryRef": "_Measures.Feed Health Summary",
+              "nativeQueryRef": "Feed Health Summary"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Overall Feed Health'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

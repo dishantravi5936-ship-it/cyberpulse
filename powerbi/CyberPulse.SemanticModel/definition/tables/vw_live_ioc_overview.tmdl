@@ -1,0 +1,96 @@
+table vw_live_ioc_overview
+
+	column indicator_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: indicator_id
+
+	column indicator_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: indicator_type
+
+	column defanged_value
+		dataType: string
+		summarizeBy: none
+		sourceColumn: defanged_value
+
+	column source_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_code
+
+	column source_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_name
+
+	column external_record_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: external_record_id
+
+	column threat_category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: threat_category
+
+	column malware_family
+		dataType: string
+		summarizeBy: none
+		sourceColumn: malware_family
+
+	column confidence_level
+		dataType: int64
+		summarizeBy: average
+		sourceColumn: confidence_level
+
+	column current_url_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: current_url_status
+
+	column source_reported_at_utc
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: source_reported_at_utc
+
+	column first_seen_utc
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: first_seen_utc
+
+	column last_seen_utc
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: last_seen_utc
+
+	column approx_infra_country_iso
+		dataType: string
+		summarizeBy: none
+		sourceColumn: approx_infra_country_iso
+
+	column approx_infra_country
+		dataType: string
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: approx_infra_country
+
+	column approx_infra_asn_org
+		dataType: string
+		summarizeBy: none
+		sourceColumn: approx_infra_asn_org
+
+	column geo_source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: geo_source
+
+	partition vw_live_ioc_overview = m
+		mode: directQuery
+		source =
+			let
+			    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+			    public_vw_live_ioc_overview = Source{[Schema="public",Item="vw_live_ioc_overview"]}[Data]
+			in
+			    public_vw_live_ioc_overview

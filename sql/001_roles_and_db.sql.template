@@ -1,0 +1,27 @@
+-- CyberPulse Phase 02: Database & Least-Privilege Role Setup Template
+-- Run as PostgreSQL superuser (e.g., postgres) after substituting strong passwords.
+-- Do NOT store real passwords in this file.
+
+-- 1. Create dedicated database (do not touch unrelated databases)
+CREATE DATABASE cyberpulse
+    WITH ENCODING = 'UTF8'
+    LC_COLLATE = 'en_US.UTF-8'
+    LC_CTYPE = 'en_US.UTF-8';
+
+-- 2. Create least-privilege roles (never use superuser for app or Power BI)
+CREATE ROLE cyberpulse_ingest WITH LOGIN PASSWORD 'REPLACE_WITH_STRONG_INGEST_PASSWORD';
+CREATE ROLE cyberpulse_reader WITH LOGIN PASSWORD 'REPLACE_WITH_STRONG_READONLY_PASSWORD';
+
+-- Connect to cyberpulse before running grants below: \c cyberpulse
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO cyberpulse_ingest, cyberpulse_reader;
+
+-- Ingestion role: read/write on tables & sequences, no DDL/superuser
+GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA public TO cyberpulse_ingest;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO cyberpulse_ingest;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE ON TABLES TO cyberpulse_ingest;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO cyberpulse_ingest;
+
+-- Power BI role: strictly read-only SELECT on tables and analytical views
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO cyberpulse_reader;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO cyberpulse_reader;

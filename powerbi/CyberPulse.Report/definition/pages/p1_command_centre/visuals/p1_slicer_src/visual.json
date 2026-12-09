@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p1_slicer_src",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 1000,
+    "height": 56,
+    "width": 420
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_live_ioc_overview"
+                    }
+                  },
+                  "Property": "source_name"
+                }
+              },
+              "queryRef": "vw_live_ioc_overview.source_name",
+              "nativeQueryRef": "source_name"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Threat Feed'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

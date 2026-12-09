@@ -1,0 +1,147 @@
+table _Measures
+
+	/// Canonical distinct threat indicators (never inflated by repeated polling)
+	measure 'Unique Reported Indicators' = DISTINCTCOUNT(vw_live_ioc_overview[indicator_id])
+		formatString: #,##0
+
+	/// Source-specific indicator records across feeds
+	measure 'Source Indicator Records' = COUNTROWS(vw_live_ioc_overview)
+		formatString: #,##0
+
+	/// Total polling observations recorded in fact_indicator_observation
+	measure 'Total Observations Logged' = SUM(vw_unique_indicators[observation_count])
+		formatString: #,##0
+
+	/// URLhaus indicators currently reported as online
+	measure 'Online Malicious URLs' =
+		CALCULATE(
+			DISTINCTCOUNT(vw_live_ioc_overview[indicator_id]),
+			vw_live_ioc_overview[current_url_status] = "online"
+		)
+		formatString: #,##0
+
+	/// Percentage of URL indicators currently online
+	measure 'Pct Online URLs' =
+		DIVIDE(
+			[Online Malicious URLs],
+			CALCULATE(
+				DISTINCTCOUNT(vw_live_ioc_overview[indicator_id]),
+				vw_live_ioc_overview[indicator_type] = "url"
+			),
+			0
+		)
+		formatString: 0.0%
+
+	/// Distinct malware families excluding Unknown
+	measure 'Distinct Malware Families' =
+		CALCULATE(
+			DISTINCTCOUNT(vw_live_ioc_overview[malware_family]),
+			vw_live_ioc_overview[malware_family] <> "Unknown"
+		)
+		formatString: #,##0
+
+	/// Average source-reported confidence (ThreatFox 0-100)
+	measure 'Avg Reported Confidence' = AVERAGE(vw_live_ioc_overview[confidence_level])
+		formatString: 0.0
+
+	/// Strictly separated CISA KEV exploited vulnerabilities (never mixed with IOCs)
+	measure 'Known Exploited Vulnerabilities' = DISTINCTCOUNT(vw_kev_vulnerability_summary[cve_id])
+		formatString: #,##0
+
+	/// CISA KEV CVEs linked to known ransomware campaigns
+	measure 'Ransomware-Linked KEVs' =
+		CALCULATE(
+			DISTINCTCOUNT(vw_kev_vulnerability_summary[cve_id]),
+			vw_kev_vulnerability_summary[known_ransomware_campaign_use] = "Known"
+		)
+		formatString: #,##0
+
+	/// Share of KEV CVEs associated with ransomware
+	measure 'Pct Ransomware KEVs' = DIVIDE([Ransomware-Linked KEVs], [Known Exploited Vulnerabilities], 0)
+		formatString: 0.0%
+
+	/// Distinct vendors affected in CISA KEV
+	measure 'Distinct Affected Vendors' = DISTINCTCOUNT(vw_kev_vulnerability_summary[vendor_project])
+		formatString: #,##0
+
+	/// Daily unique indicators reported (uses source_reported_at_utc date)
+	measure 'Daily Unique IOCs' = SUM(vw_ioc_daily_trend[unique_indicators_reported])
+		formatString: #,##0
+
+	/// 7-day rolling average of daily unique IOCs
+	measure 'Rolling 7D Avg IOCs' =
+		VAR MaxD = MAX(dim_date[full_date])
+		RETURN
+		AVERAGEX(
+			DATESINPERIOD(dim_date[full_date], MaxD, -7, DAY),
+			[Daily Unique IOCs]
+		)
+		formatString: #,##0.0
+
+	/// Statistical spike flag when daily IOCs exceed 1.5x the 7-day rolling average
+	measure 'Reporting Spike Flag' =
+		VAR Curr = [Daily Unique IOCs]
+		VAR Avg7 = [Rolling 7D Avg IOCs]
+		RETURN IF(Avg7 > 0 && Curr > Avg7 * 1.5, "SPIKE", "NORMAL")
+
+	/// Latest successful sync timestamp across all feeds
+	measure 'Last Successful Sync UTC' = MAX(vw_pipeline_health_latest[last_successful_sync_utc])
+		formatString: yyyy-mm-dd hh:nn:ss
+
+	/// Count of healthy feeds on latest run
+	measure 'Healthy Feeds Count' =
+		CALCULATE(
+			COUNTROWS(vw_pipeline_health_latest),
+			vw_pipeline_health_latest[last_run_status] = "success"
+		)
+		formatString: 0
+
+	/// Total configured feeds
+	measure 'Total Feeds Count' = COUNTROWS(vw_pipeline_health_latest)
+		formatString: 0
+
+	/// Feed Health Badge Text
+	measure 'Feed Health Summary' = [Healthy Feeds Count] & " / " & [Total Feeds Count] & " Feeds Healthy"
+
+	/// Conditional formatting color for feed status
+	measure 'Feed Status Color' =
+		VAR st = SELECTEDVALUE(vw_pipeline_health_latest[last_run_status], "unknown")
+		RETURN
+		SWITCH(
+			st,
+			"success", "#10B981",
+			"partial", "#F59E0B",
+			"failed", "#EF4444",
+			"#94A3B8"
+		)
+
+	/// Dynamic Command Centre Header Title
+	measure 'Dynamic Dashboard Title' =
+		VAR Src = SELECTEDVALUE(vw_live_ioc_overview[source_name], "All Threat Feeds")
+		RETURN "CYBERPULSE // " & Src & " — Live Threat & Vulnerability Intelligence"
+
+	/// GeoIP Coverage % (honest reporting of Unknown vs geolocated infrastructure)
+	measure 'GeoIP Coverage Pct' =
+		DIVIDE(
+			CALCULATE(
+				DISTINCTCOUNT(vw_unique_indicators[indicator_id]),
+				vw_unique_indicators[approx_infra_country_iso] <> "XX"
+			),
+			DISTINCTCOUNT(vw_unique_indicators[indicator_id]),
+			0
+		)
+		formatString: 0.0%
+
+	column _dummy
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: _dummy
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+			    Source = #table({"_dummy"}, {{1}})
+			in
+			    Source

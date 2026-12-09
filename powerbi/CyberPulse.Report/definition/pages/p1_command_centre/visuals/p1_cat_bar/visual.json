@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p1_cat_bar",
+  "position": {
+    "x": 24,
+    "y": 666,
+    "z": 1000,
+    "height": 390,
+    "width": 610
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_live_ioc_overview"
+                    }
+                  },
+                  "Property": "threat_category"
+                }
+              },
+              "queryRef": "vw_live_ioc_overview.threat_category",
+              "nativeQueryRef": "threat_category"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Unique Reported Indicators"
+                }
+              },
+              "queryRef": "_Measures.Unique Reported Indicators",
+              "nativeQueryRef": "Unique Reported Indicators"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Indicators by Threat Category'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+relationship rel_ioc_daily_to_date
+	fromColumn: vw_ioc_daily_trend.reported_date_utc
+	toColumn: dim_date.full_date
+	crossFilteringBehavior: oneDirection
+
+relationship rel_kev_to_date
+	fromColumn: vw_kev_vulnerability_summary.date_added
+	toColumn: dim_date.full_date
+	crossFilteringBehavior: oneDirection
+
+relationship rel_live_ioc_to_unique
+	fromColumn: vw_live_ioc_overview.indicator_id
+	toColumn: vw_unique_indicators.indicator_id
+	crossFilteringBehavior: oneDirection

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberpulse"
+version = "0.2.0"
+description = "CyberPulse live cyber threat intelligence ingestion and analytics pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "APScheduler>=3.11.0",
+    "geoip2>=5.0.0",
+    "httpx>=0.27.0",
+    "psycopg[binary]>=3.2.0",
+    "pydantic>=2.8.0",
+    "python-dotenv>=1.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

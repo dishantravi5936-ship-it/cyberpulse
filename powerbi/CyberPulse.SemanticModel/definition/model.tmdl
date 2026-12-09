@@ -1,0 +1,17 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["vw_live_ioc_overview","vw_unique_indicators","vw_ioc_daily_trend","vw_kev_vulnerability_summary","vw_pipeline_health_latest","dim_date","_Measures"]
+
+ref table vw_live_ioc_overview
+ref table vw_unique_indicators
+ref table vw_ioc_daily_trend
+ref table vw_kev_vulnerability_summary
+ref table vw_pipeline_health_latest
+ref table dim_date
+ref table _Measures

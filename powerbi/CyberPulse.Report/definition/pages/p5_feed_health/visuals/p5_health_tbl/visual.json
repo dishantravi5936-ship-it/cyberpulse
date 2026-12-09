@@ -1,0 +1,170 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p5_health_tbl",
+  "position": {
+    "x": 24,
+    "y": 164,
+    "z": 1000,
+    "height": 892,
+    "width": 1872
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "source_name"
+                }
+              },
+              "queryRef": "vw_pipeline_health_latest.source_name",
+              "nativeQueryRef": "source_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "last_run_status"
+                }
+              },
+              "queryRef": "vw_pipeline_health_latest.last_run_status",
+              "nativeQueryRef": "last_run_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "last_successful_sync_utc"
+                }
+              },
+              "queryRef": "vw_pipeline_health_latest.last_successful_sync_utc",
+              "nativeQueryRef": "last_successful_sync_utc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "records_received"
+                }
+              },
+              "queryRef": "vw_pipeline_health_latest.records_received",
+              "nativeQueryRef": "records_received"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "records_inserted"
+                }
+              },
+              "queryRef": "vw_pipeline_health_latest.records_inserted",
+              "nativeQueryRef": "records_inserted"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "records_updated"
+                }
+              },
+              "queryRef": "vw_pipeline_health_latest.records_updated",
+              "nativeQueryRef": "records_updated"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "records_rejected"
+                }
+              },
+              "queryRef": "vw_pipeline_health_latest.records_rejected",
+              "nativeQueryRef": "records_rejected"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "duration_ms"
+                }
+              },
+              "queryRef": "vw_pipeline_health_latest.duration_ms",
+              "nativeQueryRef": "duration_ms"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "error_message"
+                }
+              },
+              "queryRef": "vw_pipeline_health_latest.error_message",
+              "nativeQueryRef": "error_message"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Feed Connectivity, Latency & Collection Audit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p1_kpi3",
+  "position": {
+    "x": 774,
+    "y": 96,
+    "z": 1000,
+    "height": 130,
+    "width": 355
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Distinct Malware Families"
+                }
+              },
+              "queryRef": "_Measures.Distinct Malware Families",
+              "nativeQueryRef": "Distinct Malware Families"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Distinct Malware Families'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

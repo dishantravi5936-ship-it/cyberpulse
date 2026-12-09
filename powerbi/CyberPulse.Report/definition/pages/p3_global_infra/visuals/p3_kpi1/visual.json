@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p3_kpi1",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 1000,
+    "height": 120,
+    "width": 600
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "GeoIP Coverage Pct"
+                }
+              },
+              "queryRef": "_Measures.GeoIP Coverage Pct",
+              "nativeQueryRef": "GeoIP Coverage Pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GeoIP Infrastructure Coverage %'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
