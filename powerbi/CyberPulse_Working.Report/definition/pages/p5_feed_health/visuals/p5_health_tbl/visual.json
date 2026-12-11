@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p5_health_tbl",
+  "position": {
+    "x": 1144,
+    "y": 584,
+    "z": 1000,
+    "height": 472,
+    "width": 752,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "source_name"
+                }
+              },
+              "queryRef": "public vw_pipeline_health_latest.source_name",
+              "nativeQueryRef": "source_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "last_run_status"
+                }
+              },
+              "queryRef": "public vw_pipeline_health_latest.last_run_status",
+              "nativeQueryRef": "last_run_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "records_received"
+                }
+              },
+              "queryRef": "public vw_pipeline_health_latest.records_received",
+              "nativeQueryRef": "records_received"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "records_inserted"
+                }
+              },
+              "queryRef": "public vw_pipeline_health_latest.records_inserted",
+              "nativeQueryRef": "records_inserted"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "records_updated"
+                }
+              },
+              "queryRef": "public vw_pipeline_health_latest.records_updated",
+              "nativeQueryRef": "records_updated"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "duration_ms"
+                }
+              },
+              "queryRef": "public vw_pipeline_health_latest.duration_ms",
+              "nativeQueryRef": "duration_ms"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "last_successful_sync_utc"
+                }
+              },
+              "queryRef": "public vw_pipeline_health_latest.last_successful_sync_utc",
+              "nativeQueryRef": "last_successful_sync_utc"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Collection Audit Log'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

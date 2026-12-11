@@ -1,0 +1,51 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "padding": {"left": 8, "right": 12, "top": 12, "bottom": 8},
+  "data": {"name": "dataset"},
+  "encoding": {
+    "x": {
+      "field": "reported_date_utc",
+      "type": "temporal",
+      "axis": {"title": null, "format": "%b %d", "labelColor": "#A1A1AA", "gridColor": "#1F1F23", "domainColor": "#292929"}
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "interpolate": "monotone",
+        "line": {"color": "#3984FF", "strokeWidth": 2.5},
+        "color": {
+          "x1": 1, "y1": 1, "x2": 1, "y2": 0,
+          "gradient": "linear",
+          "stops": [
+            {"offset": 0, "color": "rgba(57,132,255,0.02)"},
+            {"offset": 1, "color": "rgba(57,132,255,0.38)"}
+          ]
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "daily_unique_iocs",
+          "type": "quantitative",
+          "axis": {"title": null, "labelColor": "#A1A1AA", "gridColor": "#1F1F23", "domainColor": "#292929"}
+        },
+        "tooltip": [
+          {"field": "reported_date_utc", "type": "temporal", "title": "Date (UTC)", "format": "%Y-%m-%d"},
+          {"field": "daily_unique_iocs", "type": "quantitative", "title": "Unique IOCs", "format": ",d"},
+          {"field": "moving_avg_7d", "type": "quantitative", "title": "7D Moving Avg", "format": ",.1f"}
+        ]
+      }
+    },
+    {
+      "mark": {"type": "line", "interpolate": "monotone", "color": "#EC4899", "strokeWidth": 2.2},
+      "encoding": {"y": {"field": "moving_avg_7d", "type": "quantitative"}}
+    },
+    {
+      "mark": {"type": "point", "filled": true, "color": "#22D3EE", "size": 55},
+      "encoding": {"y": {"field": "daily_unique_iocs", "type": "quantitative"}}
+    }
+  ],
+  "config": {"view": {"stroke": "transparent"}}
+}

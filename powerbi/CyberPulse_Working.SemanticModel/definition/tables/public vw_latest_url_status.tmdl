@@ -1,0 +1,43 @@
+table 'public vw_latest_url_status'
+	lineageTag: a1000001-0000-4000-8000-000000000001
+
+	column source_record_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: source_record_id
+
+	column indicator_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: indicator_id
+
+	column defanged_value
+		dataType: string
+		summarizeBy: none
+		sourceColumn: defanged_value
+
+	column source_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_code
+
+	column latest_url_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: latest_url_status
+
+	column status_captured_at_utc
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: status_captured_at_utc
+
+	partition 'public vw_latest_url_status' = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+				    tbl = Source{[Schema="public",Item="vw_latest_url_status"]}[Data]
+				in
+				    tbl

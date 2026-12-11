@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p1_telemetry",
+  "position": {
+    "x": 1300,
+    "y": 920,
+    "z": 1000,
+    "height": 136,
+    "width": 596,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "Avg Collection Latency ms"
+                }
+              },
+              "queryRef": "public vw_pipeline_health_latest.Avg Collection Latency ms",
+              "nativeQueryRef": "Avg Collection Latency ms"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Active Command Telemetry \u2014 Avg Latency (ms)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

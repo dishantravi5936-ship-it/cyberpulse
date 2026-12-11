@@ -1,0 +1,74 @@
+table 'public vw_ioc_temporal_stats'
+	lineageTag: a1000002-0000-4000-8000-000000000001
+
+	column reported_date_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: reported_date_utc
+
+	column daily_unique_iocs
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		sourceColumn: daily_unique_iocs
+
+	column daily_source_records
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		sourceColumn: daily_source_records
+
+	column moving_avg_7d
+		dataType: double
+		formatString: #,##0.0
+		summarizeBy: average
+		sourceColumn: moving_avg_7d
+
+	column prev_day_iocs
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		sourceColumn: prev_day_iocs
+
+	column pct_change_prev_day
+		dataType: double
+		formatString: 0.00
+		summarizeBy: average
+		sourceColumn: pct_change_prev_day
+
+	column sample_days_7d
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sample_days_7d
+
+	column z_score_7d
+		dataType: double
+		formatString: 0.00
+		summarizeBy: average
+		sourceColumn: z_score_7d
+
+	column anomaly_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: anomaly_status
+
+	measure 'Avg 7D Moving IOCs' = AVERAGE('public vw_ioc_temporal_stats'[moving_avg_7d])
+		formatString: #,##0.0
+		lineageTag: a1000002-0000-4000-8000-000000000010
+
+	measure 'Latest PoP Change Pct' =
+		VAR LastD = MAX('public vw_ioc_temporal_stats'[reported_date_utc])
+		RETURN CALCULATE(AVERAGE('public vw_ioc_temporal_stats'[pct_change_prev_day]), 'public vw_ioc_temporal_stats'[reported_date_utc] = LastD) / 100
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: a1000002-0000-4000-8000-000000000011
+
+	partition 'public vw_ioc_temporal_stats' = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+				    tbl = Source{[Schema="public",Item="vw_ioc_temporal_stats"]}[Data]
+				in
+				    tbl

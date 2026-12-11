@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CyberPulse_Working"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "45685ad0-b186-4f06-ad09-c75c586217b5"
+  }
+}

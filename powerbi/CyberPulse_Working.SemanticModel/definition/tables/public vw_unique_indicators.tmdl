@@ -1,0 +1,115 @@
+table 'public vw_unique_indicators'
+	lineageTag: 3c4ac431-33ef-466e-a03b-98c21d88bf9b
+
+	column indicator_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: be036fa9-6ec6-4605-9a29-9e629a495abf
+		summarizeBy: sum
+		sourceColumn: indicator_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_type
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: f6aea3c6-2e50-4ff5-b7b4-115f077d3e07
+		summarizeBy: none
+		sourceColumn: indicator_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column defanged_value
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 3ae10354-07a2-480c-9736-8f82f3b4203b
+		summarizeBy: none
+		sourceColumn: defanged_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_seen_utc
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 49af06b8-dcc3-48b1-8813-0d0a75f6c1b2
+		summarizeBy: none
+		sourceColumn: first_seen_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_seen_utc
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 8406cd91-bad8-4cfb-a8cd-e430c3605114
+		summarizeBy: none
+		sourceColumn: last_seen_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column approx_infra_country_iso
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: fe7b05b7-2b2b-4866-9e1f-95f37f514513
+		summarizeBy: none
+		sourceColumn: approx_infra_country_iso
+
+		annotation SummarizationSetBy = Automatic
+
+	column approx_infra_country
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: cb056260-5df7-4972-a044-5a6f441222bb
+		summarizeBy: none
+		sourceColumn: approx_infra_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column approx_infra_asn_org
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 456484c3-d42b-4d2b-a26d-fadfbc2b93d7
+		summarizeBy: none
+		sourceColumn: approx_infra_asn_org
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_record_count
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: feffdb7b-c172-4f80-8a65-e740ecfc5f27
+		summarizeBy: sum
+		sourceColumn: source_record_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_count
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 3a84e268-8b29-45fc-9917-164697733086
+		summarizeBy: sum
+		sourceColumn: observation_count
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Total Observations Logged' = SUM('public vw_unique_indicators'[observation_count])
+		formatString: #,##0
+		lineageTag: 9f100001-0000-4000-8000-000000000001
+
+	measure 'GeoIP Coverage Pct' = DIVIDE(CALCULATE(DISTINCTCOUNT('public vw_unique_indicators'[indicator_id]), 'public vw_unique_indicators'[approx_infra_country_iso] <> "XX"), DISTINCTCOUNT('public vw_unique_indicators'[indicator_id]), 0)
+		formatString: 0.0%
+		lineageTag: 9f100001-0000-4000-8000-000000000002
+
+	partition 'public vw_unique_indicators' = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+				    public_vw_unique_indicators = Source{[Schema="public",Item="vw_unique_indicators"]}[Data]
+				in
+				    public_vw_unique_indicators
+

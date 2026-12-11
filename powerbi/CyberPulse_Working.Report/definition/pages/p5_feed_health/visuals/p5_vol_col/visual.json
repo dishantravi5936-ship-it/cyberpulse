@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p5_vol_col",
+  "position": {
+    "x": 24,
+    "y": 584,
+    "z": 1000,
+    "height": 472,
+    "width": 580,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "source_code"
+                }
+              },
+              "queryRef": "public vw_pipeline_health_latest.source_code",
+              "nativeQueryRef": "source_code"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "public vw_pipeline_health_latest"
+                        }
+                      },
+                      "Property": "records_received"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(public vw_pipeline_health_latest.records_received)",
+              "nativeQueryRef": "Sum of records_received"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "public vw_pipeline_health_latest"
+                        }
+                      },
+                      "Property": "records_inserted"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(public vw_pipeline_health_latest.records_inserted)",
+              "nativeQueryRef": "Sum of records_inserted"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "public vw_pipeline_health_latest"
+                        }
+                      },
+                      "Property": "records_updated"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(public vw_pipeline_health_latest.records_updated)",
+              "nativeQueryRef": "Sum of records_updated"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Deduplication: Received vs Inserted vs Updated'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

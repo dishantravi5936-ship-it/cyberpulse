@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p1_donut",
+  "position": {
+    "x": 1300,
+    "y": 268,
+    "z": 1000,
+    "height": 280,
+    "width": 596,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_live_ioc_overview"
+                    }
+                  },
+                  "Property": "threat_category"
+                }
+              },
+              "queryRef": "public vw_live_ioc_overview.threat_category",
+              "nativeQueryRef": "threat_category"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_live_ioc_overview"
+                    }
+                  },
+                  "Property": "Unique Reported Indicators"
+                }
+              },
+              "queryRef": "public vw_live_ioc_overview.Unique Reported Indicators",
+              "nativeQueryRef": "Unique Reported Indicators"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Threat Category Distribution'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

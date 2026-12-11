@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p5_lat_bar",
+  "position": {
+    "x": 624,
+    "y": 584,
+    "z": 1000,
+    "height": 472,
+    "width": 500,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_pipeline_health_latest"
+                    }
+                  },
+                  "Property": "source_code"
+                }
+              },
+              "queryRef": "public vw_pipeline_health_latest.source_code",
+              "nativeQueryRef": "source_code"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "public vw_pipeline_health_latest"
+                        }
+                      },
+                      "Property": "duration_ms"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(public vw_pipeline_health_latest.duration_ms)",
+              "nativeQueryRef": "Sum of duration_ms"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Source Freshness & Collection Latency (ms)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

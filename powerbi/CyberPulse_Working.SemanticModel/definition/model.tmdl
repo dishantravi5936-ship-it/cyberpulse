@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["public vw_live_ioc_overview","public dim_date","public vw_unique_indicators","public vw_ioc_daily_trend","public vw_kev_vulnerability_summary","public vw_pipeline_health_latest","public vw_latest_url_status","public vw_ioc_temporal_stats","public vw_ioc_hourly_heatmap","public vw_malware_pareto","public vw_threat_category_matrix","public vw_kev_vendor_product_analytics","public vw_infra_geo_coverage"]
+
+ref table 'public vw_live_ioc_overview'
+ref table 'public dim_date'
+ref table 'public vw_unique_indicators'
+ref table 'public vw_ioc_daily_trend'
+ref table 'public vw_kev_vulnerability_summary'
+ref table 'public vw_pipeline_health_latest'
+ref table 'public vw_latest_url_status'
+ref table 'public vw_ioc_temporal_stats'
+ref table 'public vw_ioc_hourly_heatmap'
+ref table 'public vw_malware_pareto'
+ref table 'public vw_threat_category_matrix'
+ref table 'public vw_kev_vendor_product_analytics'
+ref table 'public vw_infra_geo_coverage'
+
+ref cultureInfo en-US

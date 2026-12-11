@@ -1,0 +1,32 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "padding": {"left": 8, "right": 8, "top": 8, "bottom": 8},
+  "data": {"name": "dataset"},
+  "mark": {"type": "rect", "cornerRadius": 3, "stroke": "#121212", "strokeWidth": 2},
+  "encoding": {
+    "x": {
+      "field": "hour_utc",
+      "type": "ordinal",
+      "axis": {"title": "Hour (UTC)", "labelColor": "#A1A1AA", "titleColor": "#A1A1AA", "labelAngle": 0}
+    },
+    "y": {
+      "field": "day_short_name",
+      "type": "ordinal",
+      "sort": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "axis": {"title": null, "labelColor": "#F5F5F5"}
+    },
+    "color": {
+      "field": "unique_indicators",
+      "type": "quantitative",
+      "scale": {"range": ["#1C1C1E", "#3984FF", "#9B5CFF", "#EC4899"]},
+      "legend": null
+    },
+    "tooltip": [
+      {"field": "day_short_name", "type": "nominal", "title": "Day"},
+      {"field": "hour_utc", "type": "ordinal", "title": "Hour (UTC)"},
+      {"field": "unique_indicators", "type": "quantitative", "title": "Unique IOCs", "format": ",d"}
+    ]
+  },
+  "config": {"view": {"stroke": "transparent"}}
+}

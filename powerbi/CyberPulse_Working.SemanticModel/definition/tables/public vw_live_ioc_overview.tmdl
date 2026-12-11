@@ -1,0 +1,197 @@
+table 'public vw_live_ioc_overview'
+	lineageTag: d8e8ea1f-bb56-4e5d-89b9-6ad898d5134a
+
+	column indicator_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: c98ce3ca-18f6-4894-b016-35b7edff6350
+		summarizeBy: sum
+		sourceColumn: indicator_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_type
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: be5a0f20-386f-4328-b235-74eb20698b49
+		summarizeBy: none
+		sourceColumn: indicator_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column defanged_value
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 4a9676cb-bdcd-4fa8-aba1-8b67d6c28770
+		summarizeBy: none
+		sourceColumn: defanged_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_code
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 1cf55a1b-f1fc-4b7e-9dff-f1b9e3df4935
+		summarizeBy: none
+		sourceColumn: source_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_name
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c48f244b-58c4-426f-92e0-1b70ad38e50d
+		summarizeBy: none
+		sourceColumn: source_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column external_record_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 17b29c3d-b3b8-439d-a2a7-ccec0d165714
+		summarizeBy: none
+		sourceColumn: external_record_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column threat_category
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: ed59b3d2-1078-4001-bad6-724d9dea10cc
+		summarizeBy: none
+		sourceColumn: threat_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column malware_family
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 71b27645-e368-4c5e-9936-096efb62d1c8
+		summarizeBy: none
+		sourceColumn: malware_family
+
+		annotation SummarizationSetBy = Automatic
+
+	column confidence_level
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: cd08a397-ba52-4c65-b1e1-fbca3139fd1d
+		summarizeBy: sum
+		sourceColumn: confidence_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_url_status
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: e2706b76-4013-441c-a1ca-4624c4e0597a
+		summarizeBy: none
+		sourceColumn: current_url_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_reported_at_utc
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 97d340f7-035e-4dba-9e1b-1995ce00088c
+		summarizeBy: none
+		sourceColumn: source_reported_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_seen_utc
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 413d4c89-d91f-4604-89f4-d172968057bc
+		summarizeBy: none
+		sourceColumn: first_seen_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_seen_utc
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 7ec76502-8bd3-47b5-b64d-ee5d1904f764
+		summarizeBy: none
+		sourceColumn: last_seen_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column approx_infra_country_iso
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 604ff6b9-9502-4531-b08f-32771882ebe8
+		summarizeBy: none
+		sourceColumn: approx_infra_country_iso
+
+		annotation SummarizationSetBy = Automatic
+
+	column approx_infra_country
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: f99338fe-2141-41f3-8506-ac4af5bbebc3
+		summarizeBy: none
+		sourceColumn: approx_infra_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column approx_infra_asn_org
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 0cc79830-971a-42f8-b147-a5067a5d135b
+		summarizeBy: none
+		sourceColumn: approx_infra_asn_org
+
+		annotation SummarizationSetBy = Automatic
+
+	column geo_source
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 965db9ed-2ee4-4152-bf2f-853b63a01d06
+		summarizeBy: none
+		sourceColumn: geo_source
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Unique Reported Indicators' = DISTINCTCOUNT('public vw_live_ioc_overview'[indicator_id])
+		formatString: #,##0
+		lineageTag: 9f100001-0000-4000-8000-000000000001
+
+	measure 'Source Indicator Records' = COUNTROWS('public vw_live_ioc_overview')
+		formatString: #,##0
+		lineageTag: 9f100001-0000-4000-8000-000000000002
+
+	measure 'Online Malicious URLs' = CALCULATE(DISTINCTCOUNT('public vw_live_ioc_overview'[indicator_id]), 'public vw_live_ioc_overview'[current_url_status] = "online")
+		formatString: #,##0
+		lineageTag: 9f100001-0000-4000-8000-000000000003
+
+	measure 'Pct Online URLs' = DIVIDE([Online Malicious URLs], CALCULATE(DISTINCTCOUNT('public vw_live_ioc_overview'[indicator_id]), 'public vw_live_ioc_overview'[indicator_type] = "url"), 0)
+		formatString: 0.0%
+		lineageTag: 9f100001-0000-4000-8000-000000000004
+
+	measure 'Distinct Malware Families' = CALCULATE(DISTINCTCOUNT('public vw_live_ioc_overview'[malware_family]), 'public vw_live_ioc_overview'[malware_family] <> "Unknown")
+		formatString: #,##0
+		lineageTag: 9f100001-0000-4000-8000-000000000005
+
+	measure 'Avg Reported Confidence' = AVERAGE('public vw_live_ioc_overview'[confidence_level])
+		formatString: 0.0
+		lineageTag: 9f100001-0000-4000-8000-000000000006
+
+	measure 'Dynamic Dashboard Title' = VAR Src = SELECTEDVALUE('public vw_live_ioc_overview'[source_name], "All Threat Feeds") RETURN "CYBERPULSE // " & Src & " — Live Threat & Vulnerability Intelligence"
+		lineageTag: 9f100001-0000-4000-8000-000000000007
+
+	partition 'public vw_live_ioc_overview' = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+				    public_vw_live_ioc_overview = Source{[Schema="public",Item="vw_live_ioc_overview"]}[Data]
+				in
+				    public_vw_live_ioc_overview
+

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "background": "transparent",
+  "padding": 8,
+  "data": [
+    {
+      "name": "dataset",
+      "transform": [
+        {"type": "filter", "expr": "datum.concentration_rank <= 25"},
+        {"type": "nest", "keys": []},
+        {
+          "type": "pack",
+          "field": "unique_indicators",
+          "sort": {"field": "unique_indicators", "order": "descending"},
+          "size": [{"signal": "width"}, {"signal": "height"}],
+          "padding": 6
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "color",
+      "type": "ordinal",
+      "domain": {"data": "dataset", "field": "malware_family"},
+      "range": ["#EC4899", "#9B5CFF", "#22D3EE", "#3984FF", "#FFB454", "#34D399"]
+    }
+  ],
+  "marks": [
+    {
+      "type": "symbol",
+      "from": {"data": "dataset"},
+      "encode": {
+        "enter": {
+          "x": {"field": "x"},
+          "y": {"field": "y"},
+          "size": {"signal": "4 * datum.r * datum.r"},
+          "fill": {"scale": "color", "field": "malware_family"},
+          "fillOpacity": {"value": 0.28},
+          "stroke": {"scale": "color", "field": "malware_family"},
+          "strokeWidth": {"value": 2},
+          "tooltip": {"signal": "{'Family': datum.malware_family, 'Unique IOCs': format(datum.unique_indicators, ',d'), 'Share %': format(datum.pct_of_total, '.2f') + '%'}"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "dataset"},
+      "encode": {
+        "enter": {
+          "x": {"field": "x"},
+          "y": {"field": "y"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#F5F5F5"},
+          "font": {"value": "Segoe UI"},
+          "fontWeight": {"value": "bold"},
+          "fontSize": {"signal": "clamp(datum.r / 4, 9, 15)"},
+          "text": {"signal": "datum.r > 22 ? datum.malware_family : ''"}
+        }
+      }
+    }
+  ]
+}

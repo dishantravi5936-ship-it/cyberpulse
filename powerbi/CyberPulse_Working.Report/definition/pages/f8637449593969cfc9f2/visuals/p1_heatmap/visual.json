@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p1_heatmap",
+  "position": {
+    "x": 1300,
+    "y": 564,
+    "z": 1000,
+    "height": 340,
+    "width": 596,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_ioc_hourly_heatmap"
+                    }
+                  },
+                  "Property": "day_short_name"
+                }
+              },
+              "queryRef": "public vw_ioc_hourly_heatmap.day_short_name",
+              "nativeQueryRef": "day_short_name"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_ioc_hourly_heatmap"
+                    }
+                  },
+                  "Property": "hour_utc"
+                }
+              },
+              "queryRef": "public vw_ioc_hourly_heatmap.hour_utc",
+              "nativeQueryRef": "hour_utc"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "public vw_ioc_hourly_heatmap"
+                        }
+                      },
+                      "Property": "unique_indicators"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(public vw_ioc_hourly_heatmap.unique_indicators)",
+              "nativeQueryRef": "Sum of unique_indicators"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Temporal Activity Heatmap (UTC \u2014 Apply Deneb: p1_temporal_heatmap.vg.json)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

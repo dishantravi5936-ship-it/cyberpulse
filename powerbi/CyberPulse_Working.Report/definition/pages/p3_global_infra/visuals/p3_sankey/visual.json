@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3_sankey",
+  "position": {
+    "x": 24,
+    "y": 268,
+    "z": 1000,
+    "height": 788,
+    "width": 1180,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_threat_category_matrix"
+                    }
+                  },
+                  "Property": "source_name"
+                }
+              },
+              "queryRef": "public vw_threat_category_matrix.source_name",
+              "nativeQueryRef": "source_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_threat_category_matrix"
+                    }
+                  },
+                  "Property": "indicator_type"
+                }
+              },
+              "queryRef": "public vw_threat_category_matrix.indicator_type",
+              "nativeQueryRef": "indicator_type"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_threat_category_matrix"
+                    }
+                  },
+                  "Property": "threat_category"
+                }
+              },
+              "queryRef": "public vw_threat_category_matrix.threat_category",
+              "nativeQueryRef": "threat_category"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "public vw_threat_category_matrix"
+                        }
+                      },
+                      "Property": "unique_indicators"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(public vw_threat_category_matrix.unique_indicators)",
+              "nativeQueryRef": "Sum of unique_indicators"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Infrastructure Ingestion & Classification Flow (Apply Deneb: p3_sankey_flow.vg.json)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

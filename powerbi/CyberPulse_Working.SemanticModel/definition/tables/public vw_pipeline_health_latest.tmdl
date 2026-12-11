@@ -1,0 +1,171 @@
+table 'public vw_pipeline_health_latest'
+	lineageTag: 5475a446-72d9-4fd7-9245-fb63cf639c06
+
+	column source_code
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 0ebbdf68-0e3e-4052-87db-77530b697db1
+		summarizeBy: none
+		sourceColumn: source_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_name
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 9309ee8f-42c2-4d15-835f-33578f4aa83f
+		summarizeBy: none
+		sourceColumn: source_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 964654dc-9ec3-4621-8338-8a93b0cd612f
+		summarizeBy: sum
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_run_status
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 29f15680-6d59-4b19-b53f-bb81e1b8d552
+		summarizeBy: none
+		sourceColumn: last_run_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_at_utc
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 85e4245f-9000-4f73-9821-231cce3868c2
+		summarizeBy: none
+		sourceColumn: started_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column finished_at_utc
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 9e42cc89-f47c-4b0c-97b6-8d8f1e061624
+		summarizeBy: none
+		sourceColumn: finished_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column records_received
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b7cd1e5a-d9ac-4299-8dd0-566498a12a0a
+		summarizeBy: sum
+		sourceColumn: records_received
+
+		annotation SummarizationSetBy = Automatic
+
+	column records_inserted
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 280b444e-6844-481f-9c58-7a076819128c
+		summarizeBy: sum
+		sourceColumn: records_inserted
+
+		annotation SummarizationSetBy = Automatic
+
+	column records_updated
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c045dcec-eb7b-4b6e-835a-9e02f34091f5
+		summarizeBy: sum
+		sourceColumn: records_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column records_rejected
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: fbb1f015-9837-4b94-a8cb-6ca06aae1453
+		summarizeBy: sum
+		sourceColumn: records_rejected
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_ms
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9426bf80-d120-4025-b938-e6a7dd658c8a
+		summarizeBy: sum
+		sourceColumn: duration_ms
+
+		annotation SummarizationSetBy = Automatic
+
+	column error_message
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 2beab702-fe69-4145-884a-51520f72076d
+		summarizeBy: none
+		sourceColumn: error_message
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_successful_sync_utc
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 881da9e4-b413-448d-bbad-d41689765a00
+		summarizeBy: none
+		sourceColumn: last_successful_sync_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Last Successful Sync UTC' = MAX('public vw_pipeline_health_latest'[last_successful_sync_utc])
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 9f100001-0000-4000-8000-000000000001
+
+	measure 'Healthy Feeds Count' = CALCULATE(COUNTROWS('public vw_pipeline_health_latest'), 'public vw_pipeline_health_latest'[last_run_status] = "success")
+		formatString: 0
+		lineageTag: 9f100001-0000-4000-8000-000000000002
+
+	measure 'Total Feeds Count' = COUNTROWS('public vw_pipeline_health_latest')
+		formatString: 0
+		lineageTag: 9f100001-0000-4000-8000-000000000003
+
+	measure 'Feed Health Summary' = [Healthy Feeds Count] & " / " & [Total Feeds Count] & " Feeds Healthy"
+		lineageTag: 9f100001-0000-4000-8000-000000000004
+
+	measure 'Feed Success Rate Pct' = DIVIDE([Healthy Feeds Count], [Total Feeds Count], 0)
+		formatString: 0.0%
+		lineageTag: 9f100001-0000-4000-8000-000000000005
+
+	measure 'Avg Collection Latency ms' = AVERAGE('public vw_pipeline_health_latest'[duration_ms])
+		formatString: #,##0
+		lineageTag: 9f100001-0000-4000-8000-000000000006
+
+	measure 'Feed Status Color' = VAR st = SELECTEDVALUE('public vw_pipeline_health_latest'[last_run_status], "unknown") RETURN SWITCH(st, "success", "#10B981", "partial", "#F59E0B", "failed", "#EF4444", "#94A3B8")
+		lineageTag: 9f100001-0000-4000-8000-000000000007
+
+	measure 'Live Sync Status Text' = "● LIVE SYNC • " & FORMAT([Last Successful Sync UTC], "hh:nn:ss AM/PM") & " UTC • DirectQuery"
+		lineageTag: 9f100001-0000-4000-8000-000000000008
+
+	measure 'Pipeline Architecture SVG' = VAR _feeds = [Healthy Feeds Count] & "/" & [Total Feeds Count] VAR _obs = FORMAT([Total Observations Logged], "#,##0") VAR _iocs = FORMAT([Unique Reported Indicators], "#,##0") VAR _kevs = FORMAT([Known Exploited Vulnerabilities], "#,##0") VAR _lat = FORMAT([Avg Collection Latency ms], "#,##0") & "ms" RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1180 230'><rect width='1180' height='230' fill='%23121212' rx='8'/><path d='M255,44 C315,44 315,115 375,115' fill='none' stroke='%2322D3EE' stroke-width='2.5' stroke-opacity='0.75'/><path d='M255,115 C315,115 315,115 375,115' fill='none' stroke='%239B5CFF' stroke-width='2.5' stroke-opacity='0.75'/><path d='M255,186 C315,186 315,115 375,115' fill='none' stroke='%23FFB454' stroke-width='2.5' stroke-opacity='0.75'/><path d='M605,115 L695,115' fill='none' stroke='%2334D399' stroke-width='3'/><path d='M925,115 L1005,115' fill='none' stroke='%233984FF' stroke-width='3'/><rect x='25' y='18' width='230' height='52' rx='8' fill='%231C1C1E' stroke='%2322D3EE' stroke-opacity='0.6'/><text x='42' y='40' fill='%23F5F5F5' font-family='Segoe UI' font-size='13' font-weight='600'>URLhaus API</text><text x='42' y='58' fill='%2322D3EE' font-family='Segoe UI' font-size='11'>● Reachability &amp; Malicious URLs</text><rect x='25' y='89' width='230' height='52' rx='8' fill='%231C1C1E' stroke='%239B5CFF' stroke-opacity='0.6'/><text x='42' y='111' fill='%23F5F5F5' font-family='Segoe UI' font-size='13' font-weight='600'>ThreatFox API</text><text x='42' y='129' fill='%239B5CFF' font-family='Segoe UI' font-size='11'>● IOCs &amp; Malware Families</text><rect x='25' y='160' width='230' height='52' rx='8' fill='%231C1C1E' stroke='%23FFB454' stroke-opacity='0.6'/><text x='42' y='182' fill='%23F5F5F5' font-family='Segoe UI' font-size='13' font-weight='600'>CISA KEV Catalog</text><text x='42' y='200' fill='%23FFB454' font-family='Segoe UI' font-size='11'>● " & _kevs & " Exploited CVEs</text><rect x='375' y='62' width='230' height='106' rx='10' fill='%231C1C1E' stroke='%233984FF' stroke-width='1.5'/><text x='395' y='88' fill='%233984FF' font-family='Segoe UI' font-size='13' font-weight='700'>Python ETL + APScheduler</text><text x='395' y='110' fill='%23A1A1AA' font-family='Segoe UI' font-size='11'>• Pydantic &amp; Deduplication</text><text x='395' y='128' fill='%23A1A1AA' font-family='Segoe UI' font-size='11'>• Feeds Healthy: " & _feeds & "</text><text x='395' y='146' fill='%2334D399' font-family='Segoe UI' font-size='11'>• Avg Latency: " & _lat & "</text><rect x='695' y='62' width='230' height='106' rx='10' fill='%231C1C1E' stroke='%2334D399' stroke-width='1.5'/><text x='715' y='88' fill='%2334D399' font-family='Segoe UI' font-size='13' font-weight='700'>PostgreSQL 19 (:5433)</text><text x='715' y='110' fill='%23A1A1AA' font-family='Segoe UI' font-size='11'>• " & _iocs & " Unique IOCs</text><text x='715' y='128' fill='%23A1A1AA' font-family='Segoe UI' font-size='11'>• " & _obs & " Observations</text><text x='715' y='146' fill='%2338BDF8' font-family='Segoe UI' font-size='11'>• + FastAPI :8050 Supporting</text><rect x='1005' y='62' width='155' height='106' rx='10' fill='%231C1C1E' stroke='%239B5CFF' stroke-width='1.5'/><text x='1022' y='88' fill='%23F5F5F5' font-family='Segoe UI' font-size='13' font-weight='700'>Power BI</text><text x='1022' y='110' fill='%2338BDF8' font-family='Segoe UI' font-size='11'>• DirectQuery Mode</text><text x='1022' y='128' fill='%23A1A1AA' font-family='Segoe UI' font-size='11'>• Real-Time DAX</text><text x='1022' y='146' fill='%2334D399' font-family='Segoe UI' font-size='11'>• Read-Only Role</text></svg>"
+		dataCategory: ImageUrl
+		lineageTag: 9f100001-0000-4000-8000-000000000009
+
+	partition 'public vw_pipeline_health_latest' = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+				    public_vw_pipeline_health_latest = Source{[Schema="public",Item="vw_pipeline_health_latest"]}[Data]
+				in
+				    public_vw_pipeline_health_latest
+

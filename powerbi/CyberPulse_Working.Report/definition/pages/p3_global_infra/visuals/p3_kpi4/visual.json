@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3_kpi4",
+  "position": {
+    "x": 1434,
+    "y": 134,
+    "z": 1000,
+    "height": 118,
+    "width": 462,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_unique_indicators"
+                    }
+                  },
+                  "Property": "GeoIP Coverage Pct"
+                }
+              },
+              "queryRef": "public vw_unique_indicators.GeoIP Coverage Pct",
+              "nativeQueryRef": "GeoIP Coverage Pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GeoIP Coverage % (Honest Unenriched)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

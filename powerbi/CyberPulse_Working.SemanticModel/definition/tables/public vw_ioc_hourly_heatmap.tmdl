@@ -1,0 +1,41 @@
+table 'public vw_ioc_hourly_heatmap'
+	lineageTag: a1000003-0000-4000-8000-000000000001
+
+	column day_of_week_num
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: day_of_week_num
+
+	column day_short_name
+		dataType: string
+		summarizeBy: none
+		sortByColumn: day_of_week_num
+		sourceColumn: day_short_name
+
+	column hour_utc
+		dataType: int64
+		formatString: 00
+		summarizeBy: none
+		sourceColumn: hour_utc
+
+	column unique_indicators
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		sourceColumn: unique_indicators
+
+	column source_records
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		sourceColumn: source_records
+
+	partition 'public vw_ioc_hourly_heatmap' = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+				    tbl = Source{[Schema="public",Item="vw_ioc_hourly_heatmap"]}[Data]
+				in
+				    tbl

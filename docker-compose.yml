@@ -1,0 +1,59 @@
+# Optional reproducible Docker Compose stack for CyberPulse.
+# Uses port 5434 for containerized PostgreSQL so it NEVER conflicts with native PostgreSQL 19 on 5433.
+
+services:
+  cyberpulse-db:
+    image: postgres:16-alpine
+    profiles: ["full-stack"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-cyberpulse}
+      POSTGRES_USER: ${PGUSER_INGEST:-cyberpulse_ingest}
+      POSTGRES_PASSWORD: ${PGPASSWORD_INGEST}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - cyberpulse_pgdata:/var/lib/postgresql/data
+      - ./sql/002_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/003_views_and_indexes.sql:/docker-entrypoint-initdb.d/02_views.sql:ro
+      - ./sql/004_v2_analytics.sql:/docker-entrypoint-initdb.d/03_v2.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER_INGEST:-cyberpulse_ingest} -d ${PGDATABASE:-cyberpulse}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  cyberpulse-etl:
+    build: .
+    profiles: ["full-stack"]
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PGHOST=cyberpulse-db
+      - PGPORT=5432
+    depends_on:
+      cyberpulse-db:
+        condition: service_healthy
+    command: ["python", "-m", "cyberpulse.cli", "--schedule"]
+
+  cyberpulse-api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8050:8050"
+    env_file:
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - PGHOST=${DOCKER_PGHOST:-host.docker.internal}
+      - PGPORT=${PGPORT:-5433}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8050/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  cyberpulse_pgdata:

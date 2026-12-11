@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3_geo_tbl",
+  "position": {
+    "x": 1224,
+    "y": 792,
+    "z": 1000,
+    "height": 264,
+    "width": 672,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_infra_geo_coverage"
+                    }
+                  },
+                  "Property": "approx_infra_country"
+                }
+              },
+              "queryRef": "public vw_infra_geo_coverage.approx_infra_country",
+              "nativeQueryRef": "approx_infra_country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_infra_geo_coverage"
+                    }
+                  },
+                  "Property": "approx_infra_asn_org"
+                }
+              },
+              "queryRef": "public vw_infra_geo_coverage.approx_infra_asn_org",
+              "nativeQueryRef": "approx_infra_asn_org"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_infra_geo_coverage"
+                    }
+                  },
+                  "Property": "geo_source"
+                }
+              },
+              "queryRef": "public vw_infra_geo_coverage.geo_source",
+              "nativeQueryRef": "geo_source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_infra_geo_coverage"
+                    }
+                  },
+                  "Property": "unique_indicators"
+                }
+              },
+              "queryRef": "public vw_infra_geo_coverage.unique_indicators",
+              "nativeQueryRef": "unique_indicators"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_infra_geo_coverage"
+                    }
+                  },
+                  "Property": "pct_of_indicators"
+                }
+              },
+              "queryRef": "public vw_infra_geo_coverage.pct_of_indicators",
+              "nativeQueryRef": "pct_of_indicators"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Infrastructure Geography & Unknown Exposure'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

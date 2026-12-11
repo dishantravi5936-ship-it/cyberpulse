@@ -1,0 +1,77 @@
+table 'public vw_ioc_daily_trend'
+	lineageTag: 4f23530a-43ff-41b8-9eb0-88096fadf9ed
+
+	column reported_date_utc
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 0ace9ab1-44db-4938-9073-17ec535565d3
+		summarizeBy: none
+		sourceColumn: reported_date_utc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column source_code
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 90ae2480-1228-4efe-a7ee-4e558eaae725
+		summarizeBy: none
+		sourceColumn: source_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_type
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: a6894835-70f4-4445-abc6-7ce6483d80e2
+		summarizeBy: none
+		sourceColumn: indicator_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_indicators_reported
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 2f2a3a0b-3c28-4963-b2ff-f9dc74281a47
+		summarizeBy: sum
+		sourceColumn: unique_indicators_reported
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_records_reported
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 05a5e766-325a-4a1a-b777-ba640f8a4f61
+		summarizeBy: sum
+		sourceColumn: source_records_reported
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Daily Unique IOCs' = SUM('public vw_ioc_daily_trend'[unique_indicators_reported])
+		formatString: #,##0
+		lineageTag: 9f100001-0000-4000-8000-000000000001
+
+	measure 'Rolling 7D Avg IOCs' = VAR MaxD = MAX('public dim_date'[full_date]) RETURN AVERAGEX(DATESINPERIOD('public dim_date'[full_date], MaxD, -7, DAY), [Daily Unique IOCs])
+		formatString: #,##0.0
+		lineageTag: 9f100001-0000-4000-8000-000000000002
+
+	measure 'Reporting Spike Flag' = VAR Curr = [Daily Unique IOCs] VAR Avg7 = [Rolling 7D Avg IOCs] RETURN IF(Avg7 > 0 && Curr > Avg7 * 1.5, "SPIKE", "NORMAL")
+		lineageTag: 9f100001-0000-4000-8000-000000000003
+
+	measure 'IOC Sparkline SVG' = VAR _pts = TOPN(14, ADDCOLUMNS(SUMMARIZE('public vw_ioc_daily_trend', 'public vw_ioc_daily_trend'[reported_date_utc]), "@v", [Daily Unique IOCs]), 'public vw_ioc_daily_trend'[reported_date_utc], DESC) VAR _cnt = COUNTROWS(_pts) VAR _minD = MINX(_pts, 'public vw_ioc_daily_trend'[reported_date_utc]) VAR _maxV = MAXX(_pts, [@v]) VAR _minV = MINX(_pts, [@v]) VAR _rng = MAX(1, _maxV - _minV) VAR _n = MAX(1, _cnt - 1) VAR _coords = CONCATENATEX(_pts, VAR _i = COUNTROWS(FILTER(_pts, 'public vw_ioc_daily_trend'[reported_date_utc] < EARLIER('public vw_ioc_daily_trend'[reported_date_utc]))) VAR _x = ROUND(DIVIDE(_i, _n) * 116 + 2, 1) VAR _y = ROUND(28 - DIVIDE([@v] - _minV, _rng) * 22, 1) RETURN _x & "," & _y, " ", 'public vw_ioc_daily_trend'[reported_date_utc], ASC) RETURN IF(_cnt < 2, "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 32'></svg>", "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 32'><polyline fill='none' stroke='%233984FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' points='" & _coords & "'/></svg>")
+		dataCategory: ImageUrl
+		lineageTag: 9f100001-0000-4000-8000-000000000004
+
+	partition 'public vw_ioc_daily_trend' = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+				    public_vw_ioc_daily_trend = Source{[Schema="public",Item="vw_ioc_daily_trend"]}[Data]
+				in
+				    public_vw_ioc_daily_trend
+

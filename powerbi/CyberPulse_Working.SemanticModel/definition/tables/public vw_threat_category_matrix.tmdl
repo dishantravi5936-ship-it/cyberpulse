@@ -1,0 +1,49 @@
+table 'public vw_threat_category_matrix'
+	lineageTag: a1000005-0000-4000-8000-000000000001
+
+	column source_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_code
+
+	column source_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_name
+
+	column threat_category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: threat_category
+
+	column indicator_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: indicator_type
+
+	column unique_indicators
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		sourceColumn: unique_indicators
+
+	column source_records
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		sourceColumn: source_records
+
+	column avg_confidence
+		dataType: double
+		formatString: 0.0
+		summarizeBy: average
+		sourceColumn: avg_confidence
+
+	partition 'public vw_threat_category_matrix' = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+				    tbl = Source{[Schema="public",Item="vw_threat_category_matrix"]}[Data]
+				in
+				    tbl

@@ -194,20 +194,22 @@ def upsert_indicator_records(
         conn.execute(
             """
             INSERT INTO dim_threat_category (category_code, description)
-            VALUES (%s, %s)
-            ON CONFLICT (category_code) DO NOTHING
+            SELECT %s, %s
+            WHERE NOT EXISTS (
+                SELECT 1 FROM dim_threat_category WHERE category_code = %s
+            )
             """,
-            (rec.threat_category, rec.threat_category),
+            (rec.threat_category, rec.threat_category, rec.threat_category),
         )
         conn.execute(
             """
             INSERT INTO dim_malware_family (canonical_name, printable_name, malpedia_key)
-            VALUES (%s, %s, %s)
-            ON CONFLICT (canonical_name) DO UPDATE SET
-                printable_name = EXCLUDED.printable_name,
-                malpedia_key = COALESCE(dim_malware_family.malpedia_key, EXCLUDED.malpedia_key)
+            SELECT %s, %s, %s
+            WHERE NOT EXISTS (
+                SELECT 1 FROM dim_malware_family WHERE canonical_name = %s
+            )
             """,
-            (rec.malware_canonical, rec.malware_printable, rec.malpedia_key),
+            (rec.malware_canonical, rec.malware_printable, rec.malpedia_key, rec.malware_canonical),
         )
 
         sr_row = conn.execute(

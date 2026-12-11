@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p1_area",
+  "position": {
+    "x": 24,
+    "y": 268,
+    "z": 1000,
+    "height": 412,
+    "width": 1256,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "areaChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_ioc_temporal_stats"
+                    }
+                  },
+                  "Property": "reported_date_utc"
+                }
+              },
+              "queryRef": "public vw_ioc_temporal_stats.reported_date_utc",
+              "nativeQueryRef": "reported_date_utc"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "public vw_ioc_temporal_stats"
+                        }
+                      },
+                      "Property": "daily_unique_iocs"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(public vw_ioc_temporal_stats.daily_unique_iocs)",
+              "nativeQueryRef": "Sum of daily_unique_iocs"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "public vw_ioc_temporal_stats"
+                        }
+                      },
+                      "Property": "moving_avg_7d"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(public vw_ioc_temporal_stats.moving_avg_7d)",
+              "nativeQueryRef": "Sum of moving_avg_7d"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'7-Day Threat Activity & Volatility Trend (Apply Deneb: p1_gradient_activity.vg.json)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
