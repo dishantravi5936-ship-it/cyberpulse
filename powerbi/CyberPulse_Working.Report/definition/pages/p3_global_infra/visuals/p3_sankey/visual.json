@@ -10,10 +10,10 @@
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "pivotTable",
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "query": {
       "queryState": {
-        "Rows": {
+        "dataset": {
           "projections": [
             {
               "field": {
@@ -42,11 +42,7 @@
               },
               "queryRef": "public vw_threat_category_matrix.indicator_type",
               "nativeQueryRef": "indicator_type"
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
+            },
             {
               "field": {
                 "Column": {
@@ -60,33 +56,67 @@
               },
               "queryRef": "public vw_threat_category_matrix.threat_category",
               "nativeQueryRef": "threat_category"
-            }
-          ]
-        },
-        "Values": {
-          "projections": [
+            },
             {
               "field": {
-                "Aggregation": {
+                "Column": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "public vw_threat_category_matrix"
-                        }
-                      },
-                      "Property": "unique_indicators"
+                    "SourceRef": {
+                      "Entity": "public vw_threat_category_matrix"
                     }
                   },
-                  "Function": 0
+                  "Property": "unique_indicators"
                 }
               },
-              "queryRef": "Sum(public vw_threat_category_matrix.unique_indicators)",
-              "nativeQueryRef": "Sum of unique_indicators"
+              "queryRef": "public vw_threat_category_matrix.unique_indicators",
+              "nativeQueryRef": "unique_indicators"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v5.json\",\"background\":\"transparent\",\"padding\":{\"left\":16,\"right\":210,\"top\":20,\"bottom\":20},\"autosize\":\"none\",\"signals\":[{\"name\":\"nodeWidth\",\"value\":18}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"tier1_links\",\"source\":\"dataset\",\"transform\":[{\"type\":\"aggregate\",\"groupby\":[\"source_name\",\"indicator_type\"],\"fields\":[\"unique_indicators\"],\"ops\":[\"sum\"],\"as\":[\"value\"]},{\"type\":\"formula\",\"expr\":\"''0_'' + datum.source_name\",\"as\":\"src_id\"},{\"type\":\"formula\",\"expr\":\"''1_'' + datum.indicator_type\",\"as\":\"dst_id\"}]},{\"name\":\"tier2_links\",\"source\":\"dataset\",\"transform\":[{\"type\":\"aggregate\",\"groupby\":[\"indicator_type\",\"threat_category\"],\"fields\":[\"unique_indicators\"],\"ops\":[\"sum\"],\"as\":[\"value\"]},{\"type\":\"formula\",\"expr\":\"''1_'' + datum.indicator_type\",\"as\":\"src_id\"},{\"type\":\"formula\",\"expr\":\"''2_'' + datum.threat_category\",\"as\":\"dst_id\"}]},{\"name\":\"nodes_src\",\"source\":\"tier1_links\",\"transform\":[{\"type\":\"aggregate\",\"groupby\":[\"src_id\",\"source_name\"],\"fields\":[\"value\"],\"ops\":[\"sum\"],\"as\":[\"total\"]},{\"type\":\"formula\",\"expr\":\"0\",\"as\":\"tier\"},{\"type\":\"formula\",\"expr\":\"datum.source_name\",\"as\":\"label\"},{\"type\":\"stack\",\"groupby\":[\"tier\"],\"field\":\"total\",\"sort\":{\"field\":\"total\",\"order\":\"descending\"},\"as\":[\"y0\",\"y1\"]}]},{\"name\":\"nodes_mid\",\"source\":\"tier1_links\",\"transform\":[{\"type\":\"aggregate\",\"groupby\":[\"dst_id\",\"indicator_type\"],\"fields\":[\"value\"],\"ops\":[\"sum\"],\"as\":[\"total\"]},{\"type\":\"formula\",\"expr\":\"1\",\"as\":\"tier\"},{\"type\":\"formula\",\"expr\":\"datum.indicator_type\",\"as\":\"label\"},{\"type\":\"stack\",\"groupby\":[\"tier\"],\"field\":\"total\",\"sort\":{\"field\":\"total\",\"order\":\"descending\"},\"as\":[\"y0\",\"y1\"]}]},{\"name\":\"nodes_dst\",\"source\":\"tier2_links\",\"transform\":[{\"type\":\"aggregate\",\"groupby\":[\"dst_id\",\"threat_category\"],\"fields\":[\"value\"],\"ops\":[\"sum\"],\"as\":[\"total\"]},{\"type\":\"formula\",\"expr\":\"2\",\"as\":\"tier\"},{\"type\":\"formula\",\"expr\":\"datum.threat_category\",\"as\":\"label\"},{\"type\":\"stack\",\"groupby\":[\"tier\"],\"field\":\"total\",\"sort\":{\"field\":\"total\",\"order\":\"descending\"},\"as\":[\"y0\",\"y1\"]}]},{\"name\":\"t1_laid\",\"source\":\"tier1_links\",\"transform\":[{\"type\":\"lookup\",\"from\":\"nodes_src\",\"key\":\"src_id\",\"fields\":[\"src_id\"],\"as\":[\"sNode\"]},{\"type\":\"lookup\",\"from\":\"nodes_mid\",\"key\":\"dst_id\",\"fields\":[\"dst_id\"],\"as\":[\"dNode\"]},{\"type\":\"stack\",\"groupby\":[\"src_id\"],\"field\":\"value\",\"sort\":{\"field\":\"dst_id\",\"order\":\"ascending\"},\"as\":[\"sy0\",\"sy1\"]},{\"type\":\"stack\",\"groupby\":[\"dst_id\"],\"field\":\"value\",\"sort\":{\"field\":\"src_id\",\"order\":\"ascending\"},\"as\":[\"dy0\",\"dy1\"]},{\"type\":\"formula\",\"expr\":\"datum.sNode.y0 + datum.sy0 + datum.value/2\",\"as\":\"sy_mid\"},{\"type\":\"formula\",\"expr\":\"datum.dNode.y0 + datum.dy0 + datum.value/2\",\"as\":\"dy_mid\"}]},{\"name\":\"t2_laid\",\"source\":\"tier2_links\",\"transform\":[{\"type\":\"lookup\",\"from\":\"nodes_mid\",\"key\":\"dst_id\",\"fields\":[\"src_id\"],\"as\":[\"sNode\"]},{\"type\":\"lookup\",\"from\":\"nodes_dst\",\"key\":\"dst_id\",\"fields\":[\"dst_id\"],\"as\":[\"dNode\"]},{\"type\":\"stack\",\"groupby\":[\"src_id\"],\"field\":\"value\",\"sort\":{\"field\":\"dst_id\",\"order\":\"ascending\"},\"as\":[\"sy0\",\"sy1\"]},{\"type\":\"stack\",\"groupby\":[\"dst_id\"],\"field\":\"value\",\"sort\":{\"field\":\"src_id\",\"order\":\"ascending\"},\"as\":[\"dy0\",\"dy1\"]},{\"type\":\"formula\",\"expr\":\"datum.sNode.y0 + datum.sy0 + datum.value/2\",\"as\":\"sy_mid\"},{\"type\":\"formula\",\"expr\":\"datum.dNode.y0 + datum.dy0 + datum.value/2\",\"as\":\"dy_mid\"}]}],\"scales\":[{\"name\":\"x\",\"type\":\"linear\",\"domain\":[0,2],\"range\":[16,{\"signal\":\"width - 230\"}]},{\"name\":\"y\",\"type\":\"linear\",\"domain\":{\"data\":\"nodes_src\",\"field\":\"y1\"},\"range\":[20,{\"signal\":\"height - 40\"}]},{\"name\":\"color\",\"type\":\"ordinal\",\"range\":[\"#9B5CFF\",\"#22D3EE\",\"#3984FF\",\"#EC4899\",\"#FFB454\",\"#34D399\",\"#A78BFA\",\"#38BDF8\"]}],\"marks\":[{\"type\":\"path\",\"from\":{\"data\":\"t1_laid\"},\"encode\":{\"update\":{\"path\":{\"signal\":\"''M '' + (scale(''x'', 0) + 18) + '' '' + scale(''y'', datum.sy_mid) + '' C '' + ((scale(''x'', 0) + 18 + scale(''x'', 1)) / 2) + '' '' + scale(''y'', datum.sy_mid) + '', '' + ((scale(''x'', 0) + 18 + scale(''x'', 1)) / 2) + '' '' + scale(''y'', datum.dy_mid) + '', '' + scale(''x'', 1) + '' '' + scale(''y'', datum.dy_mid)\"},\"stroke\":{\"scale\":\"color\",\"field\":\"source_name\"},\"strokeOpacity\":{\"value\":0.3},\"strokeWidth\":{\"signal\":\"max(2, abs(scale(''y'', datum.value) - scale(''y'', 0)))\"},\"tooltip\":{\"signal\":\"{''Flow'': datum.source_name + '' \\u2192 '' + datum.indicator_type, ''Indicators'': format(datum.value, '',d'')}\"}},\"hover\":{\"strokeOpacity\":{\"value\":0.65}}}},{\"type\":\"path\",\"from\":{\"data\":\"t2_laid\"},\"encode\":{\"update\":{\"path\":{\"signal\":\"''M '' + (scale(''x'', 1) + 18) + '' '' + scale(''y'', datum.sy_mid) + '' C '' + ((scale(''x'', 1) + 18 + scale(''x'', 2)) / 2) + '' '' + scale(''y'', datum.sy_mid) + '', '' + ((scale(''x'', 1) + 18 + scale(''x'', 2)) / 2) + '' '' + scale(''y'', datum.dy_mid) + '', '' + scale(''x'', 2) + '' '' + scale(''y'', datum.dy_mid)\"},\"stroke\":{\"scale\":\"color\",\"field\":\"indicator_type\"},\"strokeOpacity\":{\"value\":0.3},\"strokeWidth\":{\"signal\":\"max(2, abs(scale(''y'', datum.value) - scale(''y'', 0)))\"},\"tooltip\":{\"signal\":\"{''Flow'': datum.indicator_type + '' \\u2192 '' + datum.threat_category, ''Indicators'': format(datum.value, '',d'')}\"}},\"hover\":{\"strokeOpacity\":{\"value\":0.65}}}},{\"type\":\"rect\",\"from\":{\"data\":\"nodes_src\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"x\",\"value\":0},\"width\":{\"value\":18},\"y\":{\"scale\":\"y\",\"field\":\"y0\"},\"y2\":{\"scale\":\"y\",\"field\":\"y1\"},\"cornerRadius\":{\"value\":4},\"fill\":{\"scale\":\"color\",\"field\":\"label\"}}}},{\"type\":\"rect\",\"from\":{\"data\":\"nodes_mid\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"x\",\"value\":1},\"width\":{\"value\":18},\"y\":{\"scale\":\"y\",\"field\":\"y0\"},\"y2\":{\"scale\":\"y\",\"field\":\"y1\"},\"cornerRadius\":{\"value\":4},\"fill\":{\"scale\":\"color\",\"field\":\"label\"}}}},{\"type\":\"rect\",\"from\":{\"data\":\"nodes_dst\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"x\",\"value\":2},\"width\":{\"value\":18},\"y\":{\"scale\":\"y\",\"field\":\"y0\"},\"y2\":{\"scale\":\"y\",\"field\":\"y1\"},\"cornerRadius\":{\"value\":4},\"fill\":{\"scale\":\"color\",\"field\":\"label\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"nodes_src\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', 0) + 26\"},\"y\":{\"signal\":\"(scale(''y'', datum.y0) + scale(''y'', datum.y1)) / 2\"},\"text\":{\"signal\":\"datum.label + '' ('' + format(datum.total, '',d'') + '')''\"},\"fill\":{\"value\":\"#F5F5F5\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":11},\"fontWeight\":{\"value\":\"bold\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"nodes_mid\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', 1) + 26\"},\"y\":{\"signal\":\"(scale(''y'', datum.y0) + scale(''y'', datum.y1)) / 2\"},\"text\":{\"signal\":\"datum.label + '' ('' + format(datum.total, '',d'') + '')''\"},\"fill\":{\"value\":\"#F5F5F5\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":11},\"fontWeight\":{\"value\":\"bold\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"nodes_dst\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', 2) + 26\"},\"y\":{\"signal\":\"(scale(''y'', datum.y0) + scale(''y'', datum.y1)) / 2\"},\"text\":{\"signal\":\"datum.label + '' ('' + format(datum.total, '',d'') + '')''\"},\"fill\":{\"value\":\"#F5F5F5\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":11},\"fontWeight\":{\"value\":\"bold\"},\"baseline\":{\"value\":\"middle\"}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -102,7 +132,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Infrastructure Ingestion & Classification Flow (Apply Deneb: p3_sankey_flow.vg.json)'"
+                  "Value": "'Infrastructure Ingestion & Classification Flow'"
                 }
               }
             }

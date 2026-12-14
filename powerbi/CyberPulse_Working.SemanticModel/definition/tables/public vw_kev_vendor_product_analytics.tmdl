@@ -59,13 +59,13 @@ table 'public vw_kev_vendor_product_analytics'
 		summarizeBy: none
 		sourceColumn: vulnerability_rank
 
-	measure 'Avg KEV Remediation Window Days' = AVERAGE('public vw_kev_vendor_product_analytics'[avg_remediation_days])
-		formatString: 0.0
-		lineageTag: a1000006-0000-4000-8000-000000000010
+	measure 'Avg KEV Remediation Window Days' = COALESCE(AVERAGE('public vw_kev_vendor_product_analytics'[avg_remediation_days]), 0)
+		formatString: #,##0.0
+		lineageTag: 64416b6c-435c-45b8-9208-cee4864fd2c8
 
-	measure 'Past-Due KEV Count' = SUM('public vw_kev_vendor_product_analytics'[past_due_count])
+	measure 'Past-Due KEV Count' = COALESCE(SUM('public vw_kev_vendor_product_analytics'[past_due_count]), 0)
 		formatString: #,##0
-		lineageTag: a1000006-0000-4000-8000-000000000011
+		lineageTag: df870018-f3fa-490e-9a73-70f8a2102da8
 
 	partition 'public vw_kev_vendor_product_analytics' = m
 		mode: directQuery

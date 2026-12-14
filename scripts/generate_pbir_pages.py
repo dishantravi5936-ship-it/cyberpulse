@@ -22,13 +22,14 @@ T_PARETO = "public vw_malware_pareto"
 T_CATMAT = "public vw_threat_category_matrix"
 T_KEVVP = "public vw_kev_vendor_product_analytics"
 T_GEO = "public vw_infra_geo_coverage"
+T_HIST = "public vw_source_collection_history"
 
 PAGES = [
-    ("f8637449593969cfc9f2", "Overview", True),
-    ("p2_threat_malware", "Threat Intelligence", False),
-    ("p3_global_infra", "Infrastructure", False),
-    ("p4_vulnerability", "Vulnerabilities", False),
-    ("p5_feed_health", "Data Health", True),
+    ("f8637449593969cfc9f2", "Live Command Centre", True),
+    ("p2_threat_malware", "Threat & Malware Intelligence", False),
+    ("p3_global_infra", "Infrastructure Intelligence", False),
+    ("p4_vulnerability", "Vulnerability Intelligence", False),
+    ("p5_feed_health", "Live Feed & Data Health", True),
 ]
 
 
@@ -159,6 +160,24 @@ def _brand_header(prefix: str, page_title: str, page_subtitle: str) -> list[dict
     ]
 
 
+def _compact_card(name: str, x: int, y: int, w: int, h: int, entity: str, measure: str, title: str) -> dict:
+    return {
+        "$schema": VISUAL_SCHEMA,
+        "name": name,
+        "position": {"x": x, "y": y, "z": 1000, "height": h, "width": w, "tabOrder": 1000},
+        "visual": {
+            "visualType": "card",
+            "query": {"queryState": {"Values": {"projections": [_proj_m(entity, measure)]}}},
+            "objects": {
+                "labels": [{"properties": {"labelDisplayUnits": {"expr": {"Literal": {"Value": "1D"}}}, "fontSize": {"expr": {"Literal": {"Value": "12D"}}}}}],
+                "categoryLabels": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
+            },
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
+            "drillFilterOtherVisuals": True,
+        },
+    }
+
+
 def _card(name: str, x: int, y: int, w: int, h: int, entity: str, measure: str, title: str) -> dict:
     return {
         "$schema": VISUAL_SCHEMA,
@@ -167,7 +186,10 @@ def _card(name: str, x: int, y: int, w: int, h: int, entity: str, measure: str, 
         "visual": {
             "visualType": "card",
             "query": {"queryState": {"Values": {"projections": [_proj_m(entity, measure)]}}},
-            "visualContainerObjects": _title_obj(title),
+            "objects": {
+                "labels": [{"properties": {"labelDisplayUnits": {"expr": {"Literal": {"Value": "1D"}}}, "fontSize": {"expr": {"Literal": {"Value": "28D"}}}}}]
+            },
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
             "drillFilterOtherVisuals": True,
         },
     }
@@ -182,7 +204,7 @@ def _slicer(name: str, x: int, y: int, w: int, h: int, entity: str, col: str, ti
             "visualType": "slicer",
             "query": {"queryState": {"Values": {"projections": [_proj_c(entity, col)]}}},
             "objects": {"data": [{"properties": {"mode": {"expr": {"Literal": {"Value": "'Dropdown'"}}}}}]},
-            "visualContainerObjects": _title_obj(title),
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
             "drillFilterOtherVisuals": True,
         },
     }
@@ -197,7 +219,7 @@ def _donut(name: str, x: int, y: int, w: int, h: int, cat_e: str, cat_c: str, va
         "visual": {
             "visualType": "donutChart",
             "query": {"queryState": {"Category": {"projections": [_proj_c(cat_e, cat_c)]}, "Y": {"projections": [y_proj]}}},
-            "visualContainerObjects": _title_obj(title),
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
             "drillFilterOtherVisuals": True,
         },
     }
@@ -212,7 +234,7 @@ def _treemap(name: str, x: int, y: int, w: int, h: int, grp_e: str, grp_c: str, 
         "visual": {
             "visualType": "treemap",
             "query": {"queryState": {"Group": {"projections": [_proj_c(grp_e, grp_c)]}, "Values": {"projections": [v_proj]}}},
-            "visualContainerObjects": _title_obj(title),
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
             "drillFilterOtherVisuals": True,
         },
     }
@@ -226,7 +248,7 @@ def _area(name: str, x: int, y: int, w: int, h: int, x_e: str, x_c: str, y_projs
         "visual": {
             "visualType": "areaChart",
             "query": {"queryState": {"Category": {"projections": [_proj_c(x_e, x_c)]}, "Y": {"projections": y_projs}}},
-            "visualContainerObjects": _title_obj(title),
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
             "drillFilterOtherVisuals": True,
         },
     }
@@ -246,7 +268,7 @@ def _combo_pareto(name: str, x: int, y: int, w: int, h: int, title: str) -> dict
                     "Y2": {"projections": [_proj_agg(T_PARETO, "cumulative_pct", func=4)]},
                 }
             },
-            "visualContainerObjects": _title_obj(title),
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
             "drillFilterOtherVisuals": True,
         },
     }
@@ -266,7 +288,7 @@ def _matrix(name: str, x: int, y: int, w: int, h: int, rows: list[tuple[str, str
                     "Values": {"projections": vals},
                 }
             },
-            "visualContainerObjects": _title_obj(title),
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
             "drillFilterOtherVisuals": True,
         },
     }
@@ -280,21 +302,27 @@ def _col_chart(name: str, x: int, y: int, w: int, h: int, cat_e: str, cat_c: str
         "visual": {
             "visualType": "clusteredColumnChart",
             "query": {"queryState": {"Category": {"projections": [_proj_c(cat_e, cat_c)]}, "Y": {"projections": y_projs}}},
-            "visualContainerObjects": _title_obj(title),
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
             "drillFilterOtherVisuals": True,
         },
     }
 
 
-def _bar_chart(name: str, x: int, y: int, w: int, h: int, cat_e: str, cat_c: str, y_projs: list[dict], title: str) -> dict:
+def _bar_chart(name: str, x: int, y: int, w: int, h: int, cat_e: str, cat_c: str, y_projs: list[dict], title: str, sort_desc_col: tuple[str, str] | None = None) -> dict:
+    query: dict = {"queryState": {"Category": {"projections": [_proj_c(cat_e, cat_c)]}, "Y": {"projections": y_projs}}}
+    if sort_desc_col:
+        query["sortDefinition"] = {
+            "sort": [{"field": {"Aggregation": {"Expression": _c(sort_desc_col[0], sort_desc_col[1]), "Function": 0}}, "direction": "Descending"}],
+            "isDefaultSort": False,
+        }
     return {
         "$schema": VISUAL_SCHEMA,
         "name": name,
         "position": {"x": x, "y": y, "z": 1000, "height": h, "width": w, "tabOrder": 1000},
         "visual": {
             "visualType": "clusteredBarChart",
-            "query": {"queryState": {"Category": {"projections": [_proj_c(cat_e, cat_c)]}, "Y": {"projections": y_projs}}},
-            "visualContainerObjects": _title_obj(title),
+            "query": query,
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
             "drillFilterOtherVisuals": True,
         },
     }
@@ -308,7 +336,46 @@ def _stacked_100_bar(name: str, x: int, y: int, w: int, h: int, leg_e: str, leg_
         "visual": {
             "visualType": "hundredPercentStackedBarChart",
             "query": {"queryState": {"Series": {"projections": [_proj_c(leg_e, leg_c)]}, "Y": {"projections": [_proj_m(val_e, val_m)]}}},
-            "visualContainerObjects": _title_obj(title),
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
+            "drillFilterOtherVisuals": True,
+        },
+    }
+
+
+DENEB_DIR = Path(r"d:\cyberpulse\design\deneb")
+DENEB_GUID = "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+
+
+def _deneb(name: str, x: int, y: int, w: int, h: int, spec_filename: str, projections: list[dict], title: str, provider: str = "vegaLite") -> dict:
+    spec_obj = json.loads((DENEB_DIR / spec_filename).read_text(encoding="utf-8"))
+    spec_str = json.dumps(spec_obj, separators=(",", ":"))
+    lit_spec = "'" + spec_str.replace("'", "''") + "'"
+    vco = _title_obj(title) if title else {
+        **_no_title_obj(),
+        "background": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
+        "border": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
+    }
+    return {
+        "$schema": VISUAL_SCHEMA,
+        "name": name,
+        "position": {"x": x, "y": y, "z": 2000 if not title else 1000, "height": h, "width": w, "tabOrder": 1000},
+        "visual": {
+            "visualType": DENEB_GUID,
+            "query": {"queryState": {"dataset": {"projections": projections}}},
+            "objects": {
+                "vega": [
+                    {
+                        "properties": {
+                            "provider": {"expr": {"Literal": {"Value": f"'{provider}'"}}},
+                            "jsonSpec": {"expr": {"Literal": {"Value": lit_spec}}},
+                            "jsonConfig": {"expr": {"Literal": {"Value": "'{}'"}}},
+                            "renderMode": {"expr": {"Literal": {"Value": "'svg'"}}},
+                            "enableTooltips": {"expr": {"Literal": {"Value": "true"}}},
+                        }
+                    }
+                ]
+            },
+            "visualContainerObjects": vco,
             "drillFilterOtherVisuals": True,
         },
     }
@@ -322,7 +389,7 @@ def _table(name: str, x: int, y: int, w: int, h: int, projections: list[dict], t
         "visual": {
             "visualType": "tableEx",
             "query": {"queryState": {"Values": {"projections": projections}}},
-            "visualContainerObjects": _title_obj(title),
+            "visualContainerObjects": _title_obj(title) if title else _no_title_obj(),
             "drillFilterOtherVisuals": True,
         },
     }
@@ -347,17 +414,18 @@ def build_all() -> None:
             *_brand_header("p1", "Live Command Centre", "Real-time threat landscape, active indicators, and operational telemetry"),
             _slicer("p1_slicer_date", 1220, 68, 280, 54, T_DATE, "full_date", "Date Filter (UTC)"),
             _slicer("p1_slicer_src", 1516, 68, 220, 54, T_LIVE, "source_name", "Threat Source"),
-            _card("p1_kpi_health", 1752, 68, 144, 54, T_HEALTH, "Feed Health Summary", "Feeds"),
+            _compact_card("p1_kpi_health", 1752, 68, 144, 54, T_HEALTH, "Feed Health Summary", "Feeds"),
             # 4-KPI Strip
             _card("p1_kpi1", 24, 134, 452, 118, T_LIVE, "Unique Reported Indicators", "Unique Indicators"),
+            _deneb("p1_kpi1_spark", 344, 198, 120, 46, "p1_sparkline.vg.json", [_proj_c(T_TSTATS, "reported_date_utc"), _proj_c(T_TSTATS, "daily_unique_iocs")], "", provider="vegaLite"),
             _card("p1_kpi2", 494, 134, 452, 118, T_LIVE, "Online Malicious URLs", "Online Malicious URLs"),
             _card("p1_kpi3", 964, 134, 452, 118, T_KEV, "Known Exploited Vulnerabilities", "Exploited Vulnerabilities (CISA KEV)"),
             _card("p1_kpi4", 1434, 134, 462, 118, T_LIVE, "Distinct Malware Families", "Malware Families"),
             # Main Canvas
-            _area("p1_area", 24, 268, 1256, 412, T_TSTATS, "reported_date_utc", [_proj_agg(T_TSTATS, "daily_unique_iocs"), _proj_agg(T_TSTATS, "moving_avg_7d", func=1)], "7-Day Threat Activity & Volatility Trend (Apply Deneb: p1_gradient_activity.vg.json)"),
+            _deneb("p1_area", 24, 268, 1256, 412, "p1_gradient_activity.vg.json", [_proj_c(T_TSTATS, "reported_date_utc"), _proj_c(T_TSTATS, "daily_unique_iocs"), _proj_c(T_TSTATS, "moving_avg_7d")], "7-Day Threat Activity & Volatility Trend", provider="vegaLite"),
             _donut("p1_donut", 1300, 268, 596, 280, T_LIVE, "threat_category", T_LIVE, "Unique Reported Indicators", "Threat Category Distribution"),
-            _table("p1_feed_strip", 24, 696, 1256, 360, [_proj_c(T_HEALTH, "source_name"), _proj_c(T_HEALTH, "last_run_status"), _proj_c(T_HEALTH, "records_received"), _proj_c(T_HEALTH, "records_inserted"), _proj_c(T_HEALTH, "duration_ms"), _proj_c(T_HEALTH, "last_successful_sync_utc")], "Operational Source Health & Sync Status"),
-            _matrix("p1_heatmap", 1300, 564, 596, 340, [(T_HEAT, "day_short_name")], [(T_HEAT, "hour_utc")], [_proj_agg(T_HEAT, "unique_indicators")], "Temporal Activity Heatmap (UTC — Apply Deneb: p1_temporal_heatmap.vg.json)"),
+            _deneb("p1_feed_strip", 24, 696, 1256, 360, "p1_source_health.vg.json", [_proj_c(T_HIST, "source_code"), _proj_c(T_HIST, "source_name"), _proj_c(T_HIST, "source_role"), _proj_c(T_HIST, "poll_interval_seconds"), _proj_c(T_HIST, "run_status"), _proj_c(T_HIST, "health_status"), _proj_c(T_HIST, "records_received"), _proj_c(T_HIST, "records_inserted"), _proj_c(T_HIST, "records_updated"), _proj_c(T_HIST, "duration_sec"), _proj_c(T_HIST, "last_successful_sync_utc"), _proj_c(T_HIST, "elapsed_seconds"), _proj_c(T_HIST, "run_seq"), _proj_c(T_HIST, "is_latest")], "Operational Source Health & Sync Status", provider="vega"),
+            _deneb("p1_heatmap", 1300, 564, 596, 340, "p1_temporal_heatmap.vg.json", [_proj_c(T_HEAT, "day_short_name"), _proj_c(T_HEAT, "hour_utc"), _proj_c(T_HEAT, "unique_indicators")], "Temporal Activity Heatmap (UTC)", provider="vegaLite"),
             _card("p1_telemetry", 1300, 920, 596, 136, T_HEALTH, "Avg Collection Latency ms", "Active Command Telemetry — Avg Latency (ms)"),
         ],
         "p2_threat_malware": [
@@ -371,8 +439,8 @@ def build_all() -> None:
             _card("p2_kpi3", 964, 134, 452, 118, T_PARETO, "Top 5 Malware Share Pct", "Top 5 Malware Share %"),
             _card("p2_kpi4", 1434, 134, 462, 118, T_TSTATS, "Latest PoP Change Pct", "Day-over-Day Change %"),
             # Main Left Constellation + Right Stack
-            _treemap("p2_constellation", 24, 268, 1180, 788, T_PARETO, "malware_family", T_PARETO, "unique_indicators", "Malware Family Proportional Constellation (Apply Deneb: p2_bubble_constellation.vg.json)", is_col=True),
-            _combo_pareto("p2_pareto", 1224, 268, 672, 268, "Pareto Concentration: Cumulative Indicator Volume (Apply Deneb: p2_pareto_concentration.vg.json)"),
+            _deneb("p2_constellation", 24, 268, 1180, 788, "p2_bubble_constellation.vg.json", [_proj_c(T_PARETO, "malware_family"), _proj_c(T_PARETO, "concentration_rank"), _proj_c(T_PARETO, "unique_indicators"), _proj_c(T_PARETO, "pct_of_total")], "Malware Family Proportional Bubble Constellation", provider="vega"),
+            _deneb("p2_pareto", 1224, 268, 672, 268, "p2_pareto_concentration.vg.json", [_proj_c(T_PARETO, "malware_family"), _proj_c(T_PARETO, "concentration_rank"), _proj_c(T_PARETO, "unique_indicators"), _proj_c(T_PARETO, "pct_of_total"), _proj_c(T_PARETO, "cumulative_pct")], "Pareto Concentration: Cumulative Indicator Volume", provider="vegaLite"),
             _table("p2_emerging", 1224, 552, 672, 244, [_proj_c(T_PARETO, "emerging_rank"), _proj_c(T_PARETO, "malware_family"), _proj_c(T_PARETO, "recent_48h_indicators"), _proj_c(T_PARETO, "unique_indicators"), _proj_c(T_PARETO, "avg_confidence")], "Emerging Malware Strains (48h Velocity)"),
             _matrix("p2_cat_mat", 1224, 812, 672, 244, [(T_CATMAT, "threat_category")], [(T_CATMAT, "source_code")], [_proj_agg(T_CATMAT, "unique_indicators")], "Source vs. Threat Category Distribution Matrix"),
         ],
@@ -384,11 +452,11 @@ def build_all() -> None:
             _card("p3_kpi1", 24, 134, 452, 118, T_LIVE, "Unique Reported Indicators", "Unique Infrastructure Indicators"),
             _card("p3_kpi2", 494, 134, 452, 118, T_LIVE, "Online Malicious URLs", "Online Malicious URLs"),
             _card("p3_kpi3", 964, 134, 452, 118, T_LIVE, "Pct Online URLs", "% URLs Currently Online"),
-            _card("p3_kpi4", 1434, 134, 462, 118, T_UNIQ, "GeoIP Coverage Pct", "GeoIP Coverage % (Honest Unenriched)"),
+            _card("p3_kpi4", 1434, 134, 462, 118, T_UNIQ, "GeoIP Coverage Pct", "GeoIP Coverage % (Unenriched)"),
             # Left Sankey Container + Right Stack
-            _matrix("p3_sankey", 24, 268, 1180, 788, [(T_CATMAT, "source_name"), (T_CATMAT, "indicator_type")], [(T_CATMAT, "threat_category")], [_proj_agg(T_CATMAT, "unique_indicators")], "Infrastructure Ingestion & Classification Flow (Apply Deneb: p3_sankey_flow.vg.json)"),
+            _deneb("p3_sankey", 24, 268, 1180, 788, "p3_sankey_flow.vg.json", [_proj_c(T_CATMAT, "source_name"), _proj_c(T_CATMAT, "indicator_type"), _proj_c(T_CATMAT, "threat_category"), _proj_c(T_CATMAT, "unique_indicators")], "Infrastructure Ingestion & Classification Flow", provider="vega"),
             _donut("p3_type_donut", 1224, 268, 672, 268, T_CATMAT, "indicator_type", T_CATMAT, "unique_indicators", "Indicator Type Composition", is_col=True),
-            _stacked_100_bar("p3_url_status", 1224, 552, 672, 224, T_LIVE, "current_url_status", T_LIVE, "Unique Reported Indicators", "URL Response Status Distribution"),
+            _stacked_100_bar("p3_url_status", 1224, 552, 672, 224, T_LIVE, "current_url_status", T_LIVE, "URL Indicator Count", "URL Response Status Distribution (URLs Only)"),
             _table("p3_geo_tbl", 1224, 792, 672, 264, [_proj_c(T_GEO, "approx_infra_country"), _proj_c(T_GEO, "approx_infra_asn_org"), _proj_c(T_GEO, "geo_source"), _proj_c(T_GEO, "unique_indicators"), _proj_c(T_GEO, "pct_of_indicators")], "Infrastructure Geography & Unknown Exposure"),
         ],
         "p4_vulnerability": [
@@ -401,21 +469,21 @@ def build_all() -> None:
             _card("p4_kpi3", 964, 134, 452, 118, T_KEV, "Pct Ransomware KEVs", "Ransomware Share %"),
             _card("p4_kpi4", 1434, 134, 462, 118, T_KEVVP, "Past-Due KEV Count", "Past Federal Due Date (FCEB)"),
             # Top Timeline + Bottom 3 Panels
-            _area("p4_timeline", 24, 268, 1872, 376, T_KEV, "date_added", [_proj_m(T_KEV, "Known Exploited Vulnerabilities"), _proj_m(T_KEV, "Ransomware-Linked KEVs")], "CISA KEV Vulnerability Ingress Timeline (Apply Deneb: p4_kev_timeline.vg.json)"),
-            _bar_chart("p4_vendors", 24, 660, 560, 396, T_KEVVP, "vendor_project", [_proj_agg(T_KEVVP, "total_cves")], "Vendor & Product Concentration"),
+            _deneb("p4_timeline", 24, 268, 1872, 376, "p4_kev_timeline.vg.json", [_proj_c(T_KEV, "date_added"), _proj_c(T_KEV, "cve_id"), _proj_c(T_KEV, "known_ransomware_campaign_use")], "CISA KEV Vulnerability Ingress Timeline", provider="vegaLite"),
+            _bar_chart("p4_vendors", 24, 660, 560, 396, T_KEVVP, "vendor_project", [_proj_agg(T_KEVVP, "total_cves")], "Vendor & Product Concentration (Top Vendors)", sort_desc_col=(T_KEVVP, "total_cves")),
             _donut("p4_ransom_donut", 604, 660, 440, 396, T_KEV, "known_ransomware_campaign_use", T_KEV, "Known Exploited Vulnerabilities", "Ransomware Association Breakdown"),
             _table("p4_kev_detail", 1064, 660, 832, 396, [_proj_c(T_KEV, "cve_id"), _proj_c(T_KEV, "vendor_project"), _proj_c(T_KEV, "product"), _proj_c(T_KEV, "date_added"), _proj_c(T_KEV, "due_date"), _proj_c(T_KEV, "known_ransomware_campaign_use")], "CISA KEV Active Exploited Records"),
         ],
         "p5_feed_health": [
             *_brand_header("p5", "Live Feed & Data Health", "Data pipeline telemetry, ingestion status, and collection health"),
-            _card("p5_kpi_sync", 1434, 68, 462, 54, T_HEALTH, "Last Successful Sync UTC", "Latest Collection UTC"),
+            _compact_card("p5_kpi_sync", 1434, 68, 462, 54, T_HEALTH, "Live Sync Status Text", ""),
             # 4-KPI Strip
             _card("p5_kpi1", 24, 134, 452, 118, T_HEALTH, "Feed Health Summary", "Operational Feeds"),
             _card("p5_kpi2", 494, 134, 452, 118, T_HEALTH, "Feed Success Rate Pct", "Collection Success Rate"),
             _card("p5_kpi3", 964, 134, 452, 118, T_HEALTH, "Avg Collection Latency ms", "Average Collection Latency (ms)"),
             _card("p5_kpi4", 1434, 134, 462, 118, T_UNIQ, "Total Observations Logged", "Total Observations Logged"),
-            # End-to-End Live Threat Data Pipeline SVG
-            _table("p5_arch_svg", 24, 268, 1872, 300, [_proj_m(T_HEALTH, "Pipeline Architecture SVG")], "End-to-End Live Threat Data Pipeline"),
+            # End-to-End Live Threat Data Pipeline Deneb Vega
+            _deneb("p5_arch_svg", 24, 268, 1872, 300, "p5_pipeline_arch.vg.json", [_proj_c(T_HEALTH, "source_code"), _proj_c(T_HEALTH, "source_name"), _proj_c(T_HEALTH, "last_run_status"), _proj_c(T_HEALTH, "records_received"), _proj_c(T_HEALTH, "records_inserted"), _proj_c(T_HEALTH, "duration_ms")], "End-to-End Live Threat Data Pipeline", provider="vega"),
             # Bottom 3 Panels
             _col_chart("p5_vol_col", 24, 584, 580, 472, T_HEALTH, "source_code", [_proj_agg(T_HEALTH, "records_received"), _proj_agg(T_HEALTH, "records_inserted"), _proj_agg(T_HEALTH, "records_updated")], "Deduplication: Received vs Inserted vs Updated"),
             _bar_chart("p5_lat_bar", 624, 584, 500, 472, T_HEALTH, "source_code", [_proj_agg(T_HEALTH, "duration_ms", func=1)], "Source Freshness & Collection Latency (ms)"),

@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p1_kpi1_spark",
+  "position": {
+    "x": 344,
+    "y": 198,
+    "z": 2000,
+    "height": 46,
+    "width": 120,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_ioc_temporal_stats"
+                    }
+                  },
+                  "Property": "reported_date_utc"
+                }
+              },
+              "queryRef": "public vw_ioc_temporal_stats.reported_date_utc",
+              "nativeQueryRef": "reported_date_utc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_ioc_temporal_stats"
+                    }
+                  },
+                  "Property": "daily_unique_iocs"
+                }
+              },
+              "queryRef": "public vw_ioc_temporal_stats.daily_unique_iocs",
+              "nativeQueryRef": "daily_unique_iocs"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"background\":\"transparent\",\"padding\":2,\"data\":{\"name\":\"dataset\"},\"mark\":{\"type\":\"area\",\"interpolate\":\"monotone\",\"line\":{\"color\":\"#3984FF\",\"strokeWidth\":2},\"color\":{\"x1\":1,\"y1\":1,\"x2\":1,\"y2\":0,\"gradient\":\"linear\",\"stops\":[{\"offset\":0,\"color\":\"rgba(57,132,255,0.0)\"},{\"offset\":1,\"color\":\"rgba(57,132,255,0.35)\"}]}},\"encoding\":{\"x\":{\"field\":\"reported_date_utc\",\"timeUnit\":\"yearmonthdate\",\"type\":\"temporal\",\"axis\":null},\"y\":{\"field\":\"daily_unique_iocs\",\"type\":\"quantitative\",\"axis\":null,\"scale\":{\"zero\":false}}},\"config\":{\"view\":{\"stroke\":\"transparent\"}}}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,11 +1,10 @@
 {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
   "background": "transparent",
-  "padding": {"left": 10, "right": 10, "top": 12, "bottom": 12},
-  "autosize": {"type": "fit", "contains": "padding"},
+  "padding": {"left": 16, "right": 210, "top": 20, "bottom": 20},
+  "autosize": "none",
   "signals": [
-    {"name": "nodeWidth", "value": 18},
-    {"name": "nodeGap", "value": 14}
+    {"name": "nodeWidth", "value": 18}
   ],
   "data": [
     {"name": "dataset"},
@@ -34,7 +33,6 @@
         {"type": "aggregate", "groupby": ["src_id", "source_name"], "fields": ["value"], "ops": ["sum"], "as": ["total"]},
         {"type": "formula", "expr": "0", "as": "tier"},
         {"type": "formula", "expr": "datum.source_name", "as": "label"},
-        {"type": "formula", "expr": "datum.src_id", "as": "id"},
         {"type": "stack", "groupby": ["tier"], "field": "total", "sort": {"field": "total", "order": "descending"}, "as": ["y0", "y1"]}
       ]
     },
@@ -45,7 +43,6 @@
         {"type": "aggregate", "groupby": ["dst_id", "indicator_type"], "fields": ["value"], "ops": ["sum"], "as": ["total"]},
         {"type": "formula", "expr": "1", "as": "tier"},
         {"type": "formula", "expr": "datum.indicator_type", "as": "label"},
-        {"type": "formula", "expr": "datum.dst_id", "as": "id"},
         {"type": "stack", "groupby": ["tier"], "field": "total", "sort": {"field": "total", "order": "descending"}, "as": ["y0", "y1"]}
       ]
     },
@@ -56,106 +53,138 @@
         {"type": "aggregate", "groupby": ["dst_id", "threat_category"], "fields": ["value"], "ops": ["sum"], "as": ["total"]},
         {"type": "formula", "expr": "2", "as": "tier"},
         {"type": "formula", "expr": "datum.threat_category", "as": "label"},
-        {"type": "formula", "expr": "datum.dst_id", "as": "id"},
         {"type": "stack", "groupby": ["tier"], "field": "total", "sort": {"field": "total", "order": "descending"}, "as": ["y0", "y1"]}
       ]
     },
     {
-      "name": "all_nodes",
-      "source": ["nodes_src", "nodes_mid", "nodes_dst"]
+      "name": "t1_laid",
+      "source": "tier1_links",
+      "transform": [
+        {"type": "lookup", "from": "nodes_src", "key": "src_id", "fields": ["src_id"], "as": ["sNode"]},
+        {"type": "lookup", "from": "nodes_mid", "key": "dst_id", "fields": ["dst_id"], "as": ["dNode"]},
+        {"type": "stack", "groupby": ["src_id"], "field": "value", "sort": {"field": "dst_id", "order": "ascending"}, "as": ["sy0", "sy1"]},
+        {"type": "stack", "groupby": ["dst_id"], "field": "value", "sort": {"field": "src_id", "order": "ascending"}, "as": ["dy0", "dy1"]},
+        {"type": "formula", "expr": "datum.sNode.y0 + datum.sy0 + datum.value/2", "as": "sy_mid"},
+        {"type": "formula", "expr": "datum.dNode.y0 + datum.dy0 + datum.value/2", "as": "dy_mid"}
+      ]
     },
     {
-      "name": "all_links",
-      "source": ["tier1_links", "tier2_links"],
+      "name": "t2_laid",
+      "source": "tier2_links",
       "transform": [
-        {"type": "lookup", "from": "all_nodes", "key": "id", "fields": ["src_id", "dst_id"], "as": ["srcNode", "dstNode"]},
-        {"type": "stack", "groupby": ["src_id"], "field": "value", "sort": {"field": "dstNode.y0", "order": "ascending"}, "as": ["sy0", "sy1"]},
-        {"type": "stack", "groupby": ["dst_id"], "field": "value", "sort": {"field": "srcNode.y0", "order": "ascending"}, "as": ["dy0", "dy1"]},
-        {"type": "formula", "expr": "datum.srcNode.y0 + datum.sy0 + datum.value/2", "as": "sy_mid"},
-        {"type": "formula", "expr": "datum.dstNode.y0 + datum.dy0 + datum.value/2", "as": "dy_mid"}
+        {"type": "lookup", "from": "nodes_mid", "key": "dst_id", "fields": ["src_id"], "as": ["sNode"]},
+        {"type": "lookup", "from": "nodes_dst", "key": "dst_id", "fields": ["dst_id"], "as": ["dNode"]},
+        {"type": "stack", "groupby": ["src_id"], "field": "value", "sort": {"field": "dst_id", "order": "ascending"}, "as": ["sy0", "sy1"]},
+        {"type": "stack", "groupby": ["dst_id"], "field": "value", "sort": {"field": "src_id", "order": "ascending"}, "as": ["dy0", "dy1"]},
+        {"type": "formula", "expr": "datum.sNode.y0 + datum.sy0 + datum.value/2", "as": "sy_mid"},
+        {"type": "formula", "expr": "datum.dNode.y0 + datum.dy0 + datum.value/2", "as": "dy_mid"}
       ]
     }
   ],
   "scales": [
-    {"name": "x", "type": "linear", "domain": [0, 2], "range": [12, {"signal": "width - nodeWidth - 140"}]},
-    {"name": "y", "type": "linear", "domain": {"data": "all_nodes", "field": "y1"}, "range": [10, {"signal": "height - 16"}]},
+    {"name": "x", "type": "linear", "domain": [0, 2], "range": [16, {"signal": "width - 230"}]},
+    {"name": "y", "type": "linear", "domain": {"data": "nodes_src", "field": "y1"}, "range": [20, {"signal": "height - 40"}]},
     {
       "name": "color",
       "type": "ordinal",
-      "domain": {"data": "all_nodes", "field": "label"},
       "range": ["#9B5CFF", "#22D3EE", "#3984FF", "#EC4899", "#FFB454", "#34D399", "#A78BFA", "#38BDF8"]
     }
   ],
   "marks": [
     {
       "type": "path",
-      "from": {"data": "all_links"},
+      "from": {"data": "t1_laid"},
       "encode": {
         "update": {
-          "stroke": {"scale": "color", "field": "srcNode.label"},
-          "strokeOpacity": {"value": 0.28},
+          "path": {"signal": "'M ' + (scale('x', 0) + 18) + ' ' + scale('y', datum.sy_mid) + ' C ' + ((scale('x', 0) + 18 + scale('x', 1)) / 2) + ' ' + scale('y', datum.sy_mid) + ', ' + ((scale('x', 0) + 18 + scale('x', 1)) / 2) + ' ' + scale('y', datum.dy_mid) + ', ' + scale('x', 1) + ' ' + scale('y', datum.dy_mid)"},
+          "stroke": {"scale": "color", "field": "source_name"},
+          "strokeOpacity": {"value": 0.30},
           "strokeWidth": {"signal": "max(2, abs(scale('y', datum.value) - scale('y', 0)))"},
-          "tooltip": {"signal": "{'Flow': datum.srcNode.label + ' → ' + datum.dstNode.label, 'Indicators': format(datum.value, ',d')}"}
+          "tooltip": {"signal": "{'Flow': datum.source_name + ' → ' + datum.indicator_type, 'Indicators': format(datum.value, ',d')}"}
         },
-        "hover": {"strokeOpacity": {"value": 0.62}}
-      },
-      "transform": [
-        {
-          "type": "linkpath",
-          "orient": "horizontal",
-          "shape": "diagonal",
-          "sourceX": {"expr": "scale('x', datum.srcNode.tier) + nodeWidth"},
-          "sourceY": {"expr": "scale('y', datum.sy_mid)"},
-          "targetX": {"expr": "scale('x', datum.dstNode.tier)"},
-          "targetY": {"expr": "scale('y', datum.dy_mid)"}
-        }
-      ]
+        "hover": {"strokeOpacity": {"value": 0.65}}
+      }
+    },
+    {
+      "type": "path",
+      "from": {"data": "t2_laid"},
+      "encode": {
+        "update": {
+          "path": {"signal": "'M ' + (scale('x', 1) + 18) + ' ' + scale('y', datum.sy_mid) + ' C ' + ((scale('x', 1) + 18 + scale('x', 2)) / 2) + ' ' + scale('y', datum.sy_mid) + ', ' + ((scale('x', 1) + 18 + scale('x', 2)) / 2) + ' ' + scale('y', datum.dy_mid) + ', ' + scale('x', 2) + ' ' + scale('y', datum.dy_mid)"},
+          "stroke": {"scale": "color", "field": "indicator_type"},
+          "strokeOpacity": {"value": 0.30},
+          "strokeWidth": {"signal": "max(2, abs(scale('y', datum.value) - scale('y', 0)))"},
+          "tooltip": {"signal": "{'Flow': datum.indicator_type + ' → ' + datum.threat_category, 'Indicators': format(datum.value, ',d')}"}
+        },
+        "hover": {"strokeOpacity": {"value": 0.65}}
+      }
     },
     {
       "type": "rect",
-      "from": {"data": "all_nodes"},
+      "from": {"data": "nodes_src"},
       "encode": {
         "update": {
-          "x": {"scale": "x", "field": "tier"},
-          "width": {"signal": "nodeWidth"},
-          "y": {"scale": "y", "field": "y0"},
-          "y2": {"scale": "y", "field": "y1"},
-          "cornerRadius": {"value": 4},
-          "fill": {"scale": "color", "field": "label"},
-          "tooltip": {"signal": "{'Node': datum.label, 'Total Indicators': format(datum.total, ',d')}"}
+          "x": {"scale": "x", "value": 0}, "width": {"value": 18},
+          "y": {"scale": "y", "field": "y0"}, "y2": {"scale": "y", "field": "y1"},
+          "cornerRadius": {"value": 4}, "fill": {"scale": "color", "field": "label"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {"data": "nodes_mid"},
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "value": 1}, "width": {"value": 18},
+          "y": {"scale": "y", "field": "y0"}, "y2": {"scale": "y", "field": "y1"},
+          "cornerRadius": {"value": 4}, "fill": {"scale": "color", "field": "label"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {"data": "nodes_dst"},
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "value": 2}, "width": {"value": 18},
+          "y": {"scale": "y", "field": "y0"}, "y2": {"scale": "y", "field": "y1"},
+          "cornerRadius": {"value": 4}, "fill": {"scale": "color", "field": "label"}
         }
       }
     },
     {
       "type": "text",
-      "from": {"data": "all_nodes"},
+      "from": {"data": "nodes_src"},
       "encode": {
         "update": {
-          "x": {"signal": "scale('x', datum.tier) + nodeWidth + 8"},
+          "x": {"signal": "scale('x', 0) + 26"},
           "y": {"signal": "(scale('y', datum.y0) + scale('y', datum.y1)) / 2"},
-          "dy": {"value": -5},
-          "text": {"field": "label"},
-          "fill": {"value": "#F5F5F5"},
-          "font": {"value": "Segoe UI"},
-          "fontSize": {"value": 11},
-          "fontWeight": {"value": 600},
-          "baseline": {"value": "middle"}
+          "text": {"signal": "datum.label + ' (' + format(datum.total, ',d') + ')'"},
+          "fill": {"value": "#F5F5F5"}, "font": {"value": "Segoe UI"}, "fontSize": {"value": 11}, "fontWeight": {"value": "bold"}, "baseline": {"value": "middle"}
         }
       }
     },
     {
       "type": "text",
-      "from": {"data": "all_nodes"},
+      "from": {"data": "nodes_mid"},
       "encode": {
         "update": {
-          "x": {"signal": "scale('x', datum.tier) + nodeWidth + 8"},
+          "x": {"signal": "scale('x', 1) + 26"},
           "y": {"signal": "(scale('y', datum.y0) + scale('y', datum.y1)) / 2"},
-          "dy": {"value": 9},
-          "text": {"signal": "format(datum.total, ',d') + ' IOCs'"},
-          "fill": {"value": "#A1A1AA"},
-          "font": {"value": "Segoe UI"},
-          "fontSize": {"value": 10},
-          "baseline": {"value": "middle"}
+          "text": {"signal": "datum.label + ' (' + format(datum.total, ',d') + ')'"},
+          "fill": {"value": "#F5F5F5"}, "font": {"value": "Segoe UI"}, "fontSize": {"value": 11}, "fontWeight": {"value": "bold"}, "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "nodes_dst"},
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('x', 2) + 26"},
+          "y": {"signal": "(scale('y', datum.y0) + scale('y', datum.y1)) / 2"},
+          "text": {"signal": "datum.label + ' (' + format(datum.total, ',d') + ')'"},
+          "fill": {"value": "#F5F5F5"}, "font": {"value": "Segoe UI"}, "fontSize": {"value": 11}, "fontWeight": {"value": "bold"}, "baseline": {"value": "middle"}
         }
       }
     }

@@ -34,3 +34,12 @@ Beginner-friendly record of architecture decisions, technologies, errors, and so
 - **Port Isolation (`8050` for FastAPI, `5434` for Docker DB):** Live testing caught another local process holding port `8000`; moved CyberPulse FastAPI to `127.0.0.1:8050` and configured Docker Compose `full-stack` PostgreSQL on `5434` so native PostgreSQL 19 (`5433`) is never disturbed.
 - **Native PowerShell Automation:** Added `scripts/start-cyberpulse.ps1`, `scripts/stop-cyberpulse.ps1`, and `scripts/check-health.ps1` with PID tracking to prevent duplicate scheduler/API instances.
 - **Docker Status:** Docker CLI `29.9.3` is installed, but Docker Desktop daemon is stopped (`C:` has `1.32 GB` free), so native Windows deployment (`5433` + `.venv` + `:8050`) is the active verified runtime.
+
+## CyberPulse Eclipse: Deneb Vega/Vega-Lite & PBIR Integration (2026-12-12)
+- **Eclipse Visual Design System (`design/cyberpulse-eclipse-theme.json`):** Applied pure-black `#000000` canvas, `#121212` / `#1C1C1E` cards, `#292929` borders, and Electric Blue (`#3984FF`), Purple (`#9B5CFF`), Cyan (`#22D3EE`), Magenta (`#EC4899`), Amber (`#FFB454`), and Emerald (`#34D399`) accents across all 5 PBIR pages.
+- **Native Deneb PBIR Integration (`deneb7E15AEF80B9E4D4F8E12924291ECE89A`):** Registered Deneb in `report.json` (`publicCustomVisuals`) and embedded 8 live DirectQuery-bound Vega/Vega-Lite specifications (`p1_sparkline`, `p1_gradient_activity`, `p1_temporal_heatmap`, `p1_source_health`, `p2_bubble_constellation`, `p2_pareto_concentration`, `p3_sankey_flow`, `p4_kev_timeline`, `p5_pipeline_arch`) in `scripts/generate_pbir_pages.py`.
+- **Vega v5 & DAX Lessons Learned:**
+  1. In Vega v5, `data[].source` must be a single string (not an array), and `path` marks using `linkpath` or `formula` Bezier curves must explicitly bind `"path": {"field": "curve_path"}` or `"path": {"signal": ...}` in `encode.update`.
+  2. Using `autosize: "none"` with `width`/`height` signals prevents Vega from shrinking multi-tier Sankey diagrams inside PBIR containers.
+  3. Wrapping `DIVIDE(...)` in `COALESCE(..., 0)` in `GeoIP Coverage Pct` ensures unenriched GeoIP displays `0.0%` honestly instead of `(Blank)`.
+  4. Missing KPI measures (`Top 5 Malware Share Pct`, `Latest PoP Change Pct`, `Avg KEV Remediation Window Days`, `Past-Due KEV Count`, `URL Indicator Count`) were added to `scripts/apply_model_via_mcp.py` and synced via `scripts/sync_tmdl_measures.py` (31 total measures).

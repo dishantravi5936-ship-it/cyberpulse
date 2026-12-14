@@ -98,11 +98,11 @@ table 'public vw_unique_indicators'
 
 	measure 'Total Observations Logged' = SUM('public vw_unique_indicators'[observation_count])
 		formatString: #,##0
-		lineageTag: 9f100001-0000-4000-8000-000000000001
+		lineageTag: 6ce5dd09-7817-445d-866a-b8b6e1d1a1e3
 
-	measure 'GeoIP Coverage Pct' = DIVIDE(CALCULATE(DISTINCTCOUNT('public vw_unique_indicators'[indicator_id]), 'public vw_unique_indicators'[approx_infra_country_iso] <> "XX"), DISTINCTCOUNT('public vw_unique_indicators'[indicator_id]), 0)
+	measure 'GeoIP Coverage Pct' = COALESCE(DIVIDE(CALCULATE(DISTINCTCOUNT('public vw_unique_indicators'[indicator_id]), 'public vw_unique_indicators'[approx_infra_country_iso] <> "XX", NOT ISBLANK('public vw_unique_indicators'[approx_infra_country_iso])), DISTINCTCOUNT('public vw_unique_indicators'[indicator_id]), 0), 0)
 		formatString: 0.0%
-		lineageTag: 9f100001-0000-4000-8000-000000000002
+		lineageTag: 44f4e327-04a0-46a6-84de-b90070fdb7ec
 
 	partition 'public vw_unique_indicators' = m
 		mode: directQuery

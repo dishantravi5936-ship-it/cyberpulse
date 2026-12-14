@@ -10,10 +10,10 @@
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "pivotTable",
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "query": {
       "queryState": {
-        "Rows": {
+        "dataset": {
           "projections": [
             {
               "field": {
@@ -28,11 +28,7 @@
               },
               "queryRef": "public vw_ioc_hourly_heatmap.day_short_name",
               "nativeQueryRef": "day_short_name"
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
+            },
             {
               "field": {
                 "Column": {
@@ -46,33 +42,67 @@
               },
               "queryRef": "public vw_ioc_hourly_heatmap.hour_utc",
               "nativeQueryRef": "hour_utc"
-            }
-          ]
-        },
-        "Values": {
-          "projections": [
+            },
             {
               "field": {
-                "Aggregation": {
+                "Column": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "public vw_ioc_hourly_heatmap"
-                        }
-                      },
-                      "Property": "unique_indicators"
+                    "SourceRef": {
+                      "Entity": "public vw_ioc_hourly_heatmap"
                     }
                   },
-                  "Function": 0
+                  "Property": "unique_indicators"
                 }
               },
-              "queryRef": "Sum(public vw_ioc_hourly_heatmap.unique_indicators)",
-              "nativeQueryRef": "Sum of unique_indicators"
+              "queryRef": "public vw_ioc_hourly_heatmap.unique_indicators",
+              "nativeQueryRef": "unique_indicators"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"background\":\"transparent\",\"padding\":{\"left\":8,\"right\":8,\"top\":8,\"bottom\":8},\"data\":{\"name\":\"dataset\"},\"mark\":{\"type\":\"rect\",\"cornerRadius\":3,\"stroke\":\"#121212\",\"strokeWidth\":2},\"encoding\":{\"x\":{\"field\":\"hour_utc\",\"type\":\"ordinal\",\"axis\":{\"title\":\"Hour (UTC)\",\"labelColor\":\"#A1A1AA\",\"titleColor\":\"#A1A1AA\",\"labelAngle\":0}},\"y\":{\"field\":\"day_short_name\",\"type\":\"ordinal\",\"sort\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\",\"Sat\",\"Sun\"],\"axis\":{\"title\":null,\"labelColor\":\"#F5F5F5\"}},\"color\":{\"field\":\"unique_indicators\",\"type\":\"quantitative\",\"scale\":{\"range\":[\"#1C1C1E\",\"#3984FF\",\"#9B5CFF\",\"#EC4899\"]},\"legend\":null},\"tooltip\":[{\"field\":\"day_short_name\",\"type\":\"nominal\",\"title\":\"Day\"},{\"field\":\"hour_utc\",\"type\":\"ordinal\",\"title\":\"Hour (UTC)\"},{\"field\":\"unique_indicators\",\"type\":\"quantitative\",\"title\":\"Unique IOCs\",\"format\":\",d\"}]},\"config\":{\"view\":{\"stroke\":\"transparent\"}}}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -88,7 +118,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Temporal Activity Heatmap (UTC \u2014 Apply Deneb: p1_temporal_heatmap.vg.json)'"
+                  "Value": "'Temporal Activity Heatmap (UTC)'"
                 }
               }
             }

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "padding": 2,
+  "data": {"name": "dataset"},
+  "mark": {
+    "type": "area",
+    "interpolate": "monotone",
+    "line": {"color": "#3984FF", "strokeWidth": 2},
+    "color": {
+      "x1": 1, "y1": 1, "x2": 1, "y2": 0,
+      "gradient": "linear",
+      "stops": [
+        {"offset": 0, "color": "rgba(57,132,255,0.0)"},
+        {"offset": 1, "color": "rgba(57,132,255,0.35)"}
+      ]
+    }
+  },
+  "encoding": {
+    "x": {"field": "reported_date_utc", "timeUnit": "yearmonthdate", "type": "temporal", "axis": null},
+    "y": {"field": "daily_unique_iocs", "type": "quantitative", "axis": null, "scale": {"zero": false}}
+  },
+  "config": {"view": {"stroke": "transparent"}}
+}

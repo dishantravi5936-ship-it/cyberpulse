@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["public vw_live_ioc_overview","public dim_date","public vw_unique_indicators","public vw_ioc_daily_trend","public vw_kev_vulnerability_summary","public vw_pipeline_health_latest","public vw_latest_url_status","public vw_ioc_temporal_stats","public vw_ioc_hourly_heatmap","public vw_malware_pareto","public vw_threat_category_matrix","public vw_kev_vendor_product_analytics","public vw_infra_geo_coverage"]
+annotation PBI_QueryOrder = ["public vw_live_ioc_overview","public dim_date","public vw_unique_indicators","public vw_ioc_daily_trend","public vw_kev_vulnerability_summary","public vw_pipeline_health_latest","public vw_latest_url_status","public vw_ioc_temporal_stats","public vw_ioc_hourly_heatmap","public vw_malware_pareto","public vw_threat_category_matrix","public vw_kev_vendor_product_analytics","public vw_infra_geo_coverage","public vw_source_collection_history"]
 
 ref table 'public vw_live_ioc_overview'
 ref table 'public dim_date'
@@ -26,5 +26,6 @@ ref table 'public vw_malware_pareto'
 ref table 'public vw_threat_category_matrix'
 ref table 'public vw_kev_vendor_product_analytics'
 ref table 'public vw_infra_geo_coverage'
+ref table 'public vw_source_collection_history'
 
 ref cultureInfo en-US

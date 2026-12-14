@@ -161,19 +161,19 @@ table 'public vw_live_ioc_overview'
 
 	measure 'Unique Reported Indicators' = DISTINCTCOUNT('public vw_live_ioc_overview'[indicator_id])
 		formatString: #,##0
-		lineageTag: 9f100001-0000-4000-8000-000000000001
+		lineageTag: a3a7de8b-1365-4056-84b3-79f0e21cd8ce
 
 	measure 'Source Indicator Records' = COUNTROWS('public vw_live_ioc_overview')
 		formatString: #,##0
-		lineageTag: 9f100001-0000-4000-8000-000000000002
+		lineageTag: 754b8e89-a1eb-4bec-aa08-45a4815cdb35
 
 	measure 'Online Malicious URLs' = CALCULATE(DISTINCTCOUNT('public vw_live_ioc_overview'[indicator_id]), 'public vw_live_ioc_overview'[current_url_status] = "online")
 		formatString: #,##0
-		lineageTag: 9f100001-0000-4000-8000-000000000003
+		lineageTag: 8f474947-bb08-4a3a-a261-291042d15f8d
 
 	measure 'Pct Online URLs' = DIVIDE([Online Malicious URLs], CALCULATE(DISTINCTCOUNT('public vw_live_ioc_overview'[indicator_id]), 'public vw_live_ioc_overview'[indicator_type] = "url"), 0)
 		formatString: 0.0%
-		lineageTag: 9f100001-0000-4000-8000-000000000004
+		lineageTag: 4ccc0c7d-fa5e-496c-94f4-979b62ef036c
 
 	measure 'Distinct Malware Families' = CALCULATE(DISTINCTCOUNT('public vw_live_ioc_overview'[malware_family]), 'public vw_live_ioc_overview'[malware_family] <> "Unknown")
 		formatString: #,##0
@@ -185,6 +185,10 @@ table 'public vw_live_ioc_overview'
 
 	measure 'Dynamic Dashboard Title' = VAR Src = SELECTEDVALUE('public vw_live_ioc_overview'[source_name], "All Threat Feeds") RETURN "CYBERPULSE // " & Src & " — Live Threat & Vulnerability Intelligence"
 		lineageTag: 9f100001-0000-4000-8000-000000000007
+
+	measure 'URL Indicator Count' = CALCULATE(DISTINCTCOUNT('public vw_live_ioc_overview'[indicator_id]), 'public vw_live_ioc_overview'[indicator_type] = "url")
+		formatString: #,##0
+		lineageTag: 9f100001-0000-4000-8000-000000000008
 
 	partition 'public vw_live_ioc_overview' = m
 		mode: directQuery

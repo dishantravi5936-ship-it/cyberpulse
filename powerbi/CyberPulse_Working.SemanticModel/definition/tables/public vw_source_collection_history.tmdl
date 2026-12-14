@@ -1,0 +1,183 @@
+table 'public vw_source_collection_history'
+	lineageTag: 1fceed62-4d8f-48cd-83a1-9836225300fe
+
+	column source_code
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 19d75d4c-7e52-4fc4-b227-56d8bf2f1ae7
+		summarizeBy: none
+		sourceColumn: source_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_name
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 5116e4e9-eca1-4ada-a621-d7e5476eb37c
+		summarizeBy: none
+		sourceColumn: source_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_role
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 38bac837-f3a2-4fcc-8dd2-b002d0653b3c
+		summarizeBy: none
+		sourceColumn: source_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column poll_interval_seconds
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 64f37c60-178d-446c-824f-9355ef5ae825
+		summarizeBy: sum
+		sourceColumn: poll_interval_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: dbdd077e-a81e-44cd-aac7-87a49bff47a9
+		summarizeBy: sum
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_status
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: d7e66a14-3a44-4870-abd1-fab8d28c1a24
+		summarizeBy: none
+		sourceColumn: run_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column health_status
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 76399e9b-de8c-4de0-b7c0-90cb59a04173
+		summarizeBy: none
+		sourceColumn: health_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column records_received
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d5bede67-4302-45ac-9915-e7aa26132742
+		summarizeBy: sum
+		sourceColumn: records_received
+
+		annotation SummarizationSetBy = Automatic
+
+	column records_inserted
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2867687e-88a9-4874-884b-299f6f19a001
+		summarizeBy: sum
+		sourceColumn: records_inserted
+
+		annotation SummarizationSetBy = Automatic
+
+	column records_updated
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 67701016-1f13-48f4-98e1-f14f89cb9f5e
+		summarizeBy: sum
+		sourceColumn: records_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_ms
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d6e7732b-0acb-4844-96f4-671183c442d2
+		summarizeBy: sum
+		sourceColumn: duration_ms
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_sec
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6040af40-8354-4748-9327-0e218b8380de
+		summarizeBy: average
+		sourceColumn: duration_sec
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_at_utc
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 1c3abe3e-988b-4f93-9e69-59978dd16535
+		summarizeBy: none
+		sourceColumn: started_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column finished_at_utc
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 527f08c4-5953-4db8-b490-a7e9450081c6
+		summarizeBy: none
+		sourceColumn: finished_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_successful_sync_utc
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: b2ef5d9a-67a4-493e-a0e6-8d90127c09fe
+		summarizeBy: none
+		sourceColumn: last_successful_sync_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column elapsed_seconds
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 97a7a24c-cb5c-4b21-b2fd-0f9e656644c4
+		summarizeBy: none
+		sourceColumn: elapsed_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_seq
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 66fe1947-d9ae-4d61-9c69-a4657d39268b
+		summarizeBy: none
+		sourceColumn: run_seq
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_latest
+		dataType: boolean
+		lineageTag: c50c02bc-16cd-458c-8363-ad4d9c88dfdb
+		summarizeBy: none
+		sourceColumn: is_latest
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public vw_source_collection_history' = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "cyberpulse"),
+				    public_vw_source_collection_history = Source{[Schema="public",Item="vw_source_collection_history"]}[Data]
+				in
+				    public_vw_source_collection_history

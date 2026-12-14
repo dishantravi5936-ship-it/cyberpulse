@@ -129,32 +129,32 @@ table 'public vw_pipeline_health_latest'
 
 	measure 'Last Successful Sync UTC' = MAX('public vw_pipeline_health_latest'[last_successful_sync_utc])
 		formatString: yyyy-mm-dd hh:nn:ss
-		lineageTag: 9f100001-0000-4000-8000-000000000001
+		lineageTag: 81132d4c-f8aa-4c63-ad7d-a646f7391d4b
 
 	measure 'Healthy Feeds Count' = CALCULATE(COUNTROWS('public vw_pipeline_health_latest'), 'public vw_pipeline_health_latest'[last_run_status] = "success")
 		formatString: 0
-		lineageTag: 9f100001-0000-4000-8000-000000000002
+		lineageTag: 64307519-d28e-4c89-a150-75d43c6b4088
 
 	measure 'Total Feeds Count' = COUNTROWS('public vw_pipeline_health_latest')
 		formatString: 0
-		lineageTag: 9f100001-0000-4000-8000-000000000003
+		lineageTag: a71ef57a-cc23-45b3-9df5-a85ea5ce0d0b
 
 	measure 'Feed Health Summary' = [Healthy Feeds Count] & " / " & [Total Feeds Count] & " Feeds Healthy"
-		lineageTag: 9f100001-0000-4000-8000-000000000004
+		lineageTag: 0022044c-83a5-4f53-bccf-fea25e4debfd
 
 	measure 'Feed Success Rate Pct' = DIVIDE([Healthy Feeds Count], [Total Feeds Count], 0)
 		formatString: 0.0%
-		lineageTag: 9f100001-0000-4000-8000-000000000005
+		lineageTag: 410fdd6d-e5c5-4a30-bf8a-940418bbd731
 
 	measure 'Avg Collection Latency ms' = AVERAGE('public vw_pipeline_health_latest'[duration_ms])
 		formatString: #,##0
-		lineageTag: 9f100001-0000-4000-8000-000000000006
+		lineageTag: 3e34b62d-a3bc-431d-8093-d5e2614380c4
 
 	measure 'Feed Status Color' = VAR st = SELECTEDVALUE('public vw_pipeline_health_latest'[last_run_status], "unknown") RETURN SWITCH(st, "success", "#10B981", "partial", "#F59E0B", "failed", "#EF4444", "#94A3B8")
-		lineageTag: 9f100001-0000-4000-8000-000000000007
+		lineageTag: 3bf1bdb6-f300-4d70-b37f-4d45eb6314f8
 
 	measure 'Live Sync Status Text' = "● LIVE SYNC • " & FORMAT([Last Successful Sync UTC], "hh:nn:ss AM/PM") & " UTC • DirectQuery"
-		lineageTag: 9f100001-0000-4000-8000-000000000008
+		lineageTag: d804a944-9114-4d47-a8a1-28db6ea6b22a
 
 	measure 'Pipeline Architecture SVG' = VAR _feeds = [Healthy Feeds Count] & "/" & [Total Feeds Count] VAR _obs = FORMAT([Total Observations Logged], "#,##0") VAR _iocs = FORMAT([Unique Reported Indicators], "#,##0") VAR _kevs = FORMAT([Known Exploited Vulnerabilities], "#,##0") VAR _lat = FORMAT([Avg Collection Latency ms], "#,##0") & "ms" RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1180 230'><rect width='1180' height='230' fill='%23121212' rx='8'/><path d='M255,44 C315,44 315,115 375,115' fill='none' stroke='%2322D3EE' stroke-width='2.5' stroke-opacity='0.75'/><path d='M255,115 C315,115 315,115 375,115' fill='none' stroke='%239B5CFF' stroke-width='2.5' stroke-opacity='0.75'/><path d='M255,186 C315,186 315,115 375,115' fill='none' stroke='%23FFB454' stroke-width='2.5' stroke-opacity='0.75'/><path d='M605,115 L695,115' fill='none' stroke='%2334D399' stroke-width='3'/><path d='M925,115 L1005,115' fill='none' stroke='%233984FF' stroke-width='3'/><rect x='25' y='18' width='230' height='52' rx='8' fill='%231C1C1E' stroke='%2322D3EE' stroke-opacity='0.6'/><text x='42' y='40' fill='%23F5F5F5' font-family='Segoe UI' font-size='13' font-weight='600'>URLhaus API</text><text x='42' y='58' fill='%2322D3EE' font-family='Segoe UI' font-size='11'>● Reachability &amp; Malicious URLs</text><rect x='25' y='89' width='230' height='52' rx='8' fill='%231C1C1E' stroke='%239B5CFF' stroke-opacity='0.6'/><text x='42' y='111' fill='%23F5F5F5' font-family='Segoe UI' font-size='13' font-weight='600'>ThreatFox API</text><text x='42' y='129' fill='%239B5CFF' font-family='Segoe UI' font-size='11'>● IOCs &amp; Malware Families</text><rect x='25' y='160' width='230' height='52' rx='8' fill='%231C1C1E' stroke='%23FFB454' stroke-opacity='0.6'/><text x='42' y='182' fill='%23F5F5F5' font-family='Segoe UI' font-size='13' font-weight='600'>CISA KEV Catalog</text><text x='42' y='200' fill='%23FFB454' font-family='Segoe UI' font-size='11'>● " & _kevs & " Exploited CVEs</text><rect x='375' y='62' width='230' height='106' rx='10' fill='%231C1C1E' stroke='%233984FF' stroke-width='1.5'/><text x='395' y='88' fill='%233984FF' font-family='Segoe UI' font-size='13' font-weight='700'>Python ETL + APScheduler</text><text x='395' y='110' fill='%23A1A1AA' font-family='Segoe UI' font-size='11'>• Pydantic &amp; Deduplication</text><text x='395' y='128' fill='%23A1A1AA' font-family='Segoe UI' font-size='11'>• Feeds Healthy: " & _feeds & "</text><text x='395' y='146' fill='%2334D399' font-family='Segoe UI' font-size='11'>• Avg Latency: " & _lat & "</text><rect x='695' y='62' width='230' height='106' rx='10' fill='%231C1C1E' stroke='%2334D399' stroke-width='1.5'/><text x='715' y='88' fill='%2334D399' font-family='Segoe UI' font-size='13' font-weight='700'>PostgreSQL 19 (:5433)</text><text x='715' y='110' fill='%23A1A1AA' font-family='Segoe UI' font-size='11'>• " & _iocs & " Unique IOCs</text><text x='715' y='128' fill='%23A1A1AA' font-family='Segoe UI' font-size='11'>• " & _obs & " Observations</text><text x='715' y='146' fill='%2338BDF8' font-family='Segoe UI' font-size='11'>• + FastAPI :8050 Supporting</text><rect x='1005' y='62' width='155' height='106' rx='10' fill='%231C1C1E' stroke='%239B5CFF' stroke-width='1.5'/><text x='1022' y='88' fill='%23F5F5F5' font-family='Segoe UI' font-size='13' font-weight='700'>Power BI</text><text x='1022' y='110' fill='%2338BDF8' font-family='Segoe UI' font-size='11'>• DirectQuery Mode</text><text x='1022' y='128' fill='%23A1A1AA' font-family='Segoe UI' font-size='11'>• Real-Time DAX</text><text x='1022' y='146' fill='%2334D399' font-family='Segoe UI' font-size='11'>• Read-Only Role</text></svg>"
 		dataCategory: ImageUrl

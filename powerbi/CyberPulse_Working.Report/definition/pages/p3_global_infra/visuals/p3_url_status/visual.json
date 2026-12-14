@@ -41,11 +41,11 @@
                       "Entity": "public vw_live_ioc_overview"
                     }
                   },
-                  "Property": "Unique Reported Indicators"
+                  "Property": "URL Indicator Count"
                 }
               },
-              "queryRef": "public vw_live_ioc_overview.Unique Reported Indicators",
-              "nativeQueryRef": "Unique Reported Indicators"
+              "queryRef": "public vw_live_ioc_overview.URL Indicator Count",
+              "nativeQueryRef": "URL Indicator Count"
             }
           ]
         }
@@ -65,7 +65,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'URL Response Status Distribution'"
+                  "Value": "'URL Response Status Distribution (URLs Only)'"
                 }
               }
             }

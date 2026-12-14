@@ -1,13 +1,14 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "background": "transparent",
-  "padding": {"left": 8, "right": 12, "top": 12, "bottom": 8},
+  "padding": {"left": 8, "right": 14, "top": 12, "bottom": 8},
   "data": {"name": "dataset"},
   "encoding": {
     "x": {
       "field": "reported_date_utc",
+      "timeUnit": "yearmonthdate",
       "type": "temporal",
-      "axis": {"title": null, "format": "%b %d", "labelColor": "#A1A1AA", "gridColor": "#1F1F23", "domainColor": "#292929"}
+      "axis": {"title": null, "format": "%b %d", "tickCount": "day", "labelColor": "#A1A1AA", "gridColor": "#1F1F23", "domainColor": "#292929"}
     }
   },
   "layer": [
@@ -29,10 +30,10 @@
         "y": {
           "field": "daily_unique_iocs",
           "type": "quantitative",
-          "axis": {"title": null, "labelColor": "#A1A1AA", "gridColor": "#1F1F23", "domainColor": "#292929"}
+          "axis": {"title": null, "labelColor": "#A1A1AA", "gridColor": "#1F1F23", "domainColor": "#292929", "format": "~s"}
         },
         "tooltip": [
-          {"field": "reported_date_utc", "type": "temporal", "title": "Date (UTC)", "format": "%Y-%m-%d"},
+          {"field": "reported_date_utc", "timeUnit": "yearmonthdate", "type": "temporal", "title": "Date (UTC)", "format": "%Y-%m-%d"},
           {"field": "daily_unique_iocs", "type": "quantitative", "title": "Unique IOCs", "format": ",d"},
           {"field": "moving_avg_7d", "type": "quantitative", "title": "7D Moving Avg", "format": ",.1f"}
         ]

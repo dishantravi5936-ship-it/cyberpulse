@@ -23,15 +23,50 @@
                       "Entity": "public vw_pipeline_health_latest"
                     }
                   },
-                  "Property": "Last Successful Sync UTC"
+                  "Property": "Live Sync Status Text"
                 }
               },
-              "queryRef": "public vw_pipeline_health_latest.Last Successful Sync UTC",
-              "nativeQueryRef": "Last Successful Sync UTC"
+              "queryRef": "public vw_pipeline_health_latest.Live Sync Status Text",
+              "nativeQueryRef": "Live Sync Status Text"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -40,14 +75,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Latest Collection UTC'"
+                  "Value": "false"
                 }
               }
             }

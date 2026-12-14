@@ -54,15 +54,9 @@ table 'public vw_ioc_temporal_stats'
 		summarizeBy: none
 		sourceColumn: anomaly_status
 
-	measure 'Avg 7D Moving IOCs' = AVERAGE('public vw_ioc_temporal_stats'[moving_avg_7d])
-		formatString: #,##0.0
-		lineageTag: a1000002-0000-4000-8000-000000000010
-
-	measure 'Latest PoP Change Pct' =
-		VAR LastD = MAX('public vw_ioc_temporal_stats'[reported_date_utc])
-		RETURN CALCULATE(AVERAGE('public vw_ioc_temporal_stats'[pct_change_prev_day]), 'public vw_ioc_temporal_stats'[reported_date_utc] = LastD) / 100
+	measure 'Latest PoP Change Pct' = VAR _maxD = MAX('public vw_ioc_temporal_stats'[reported_date_utc]) RETURN COALESCE(CALCULATE(AVERAGE('public vw_ioc_temporal_stats'[pct_change_prev_day]), 'public vw_ioc_temporal_stats'[reported_date_utc] = _maxD) / 100, 0)
 		formatString: +0.0%;-0.0%;0.0%
-		lineageTag: a1000002-0000-4000-8000-000000000011
+		lineageTag: 1bfd094c-b6a4-4eaa-ba2b-897c891d674a
 
 	partition 'public vw_ioc_temporal_stats' = m
 		mode: directQuery

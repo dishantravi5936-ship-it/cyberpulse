@@ -10,23 +10,37 @@
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "query": {
       "queryState": {
-        "Values": {
+        "dataset": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public vw_pipeline_health_latest"
+                      "Entity": "public vw_source_collection_history"
+                    }
+                  },
+                  "Property": "source_code"
+                }
+              },
+              "queryRef": "public vw_source_collection_history.source_code",
+              "nativeQueryRef": "source_code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_source_collection_history"
                     }
                   },
                   "Property": "source_name"
                 }
               },
-              "queryRef": "public vw_pipeline_health_latest.source_name",
+              "queryRef": "public vw_source_collection_history.source_name",
               "nativeQueryRef": "source_name"
             },
             {
@@ -34,27 +48,69 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public vw_pipeline_health_latest"
+                      "Entity": "public vw_source_collection_history"
                     }
                   },
-                  "Property": "last_run_status"
+                  "Property": "source_role"
                 }
               },
-              "queryRef": "public vw_pipeline_health_latest.last_run_status",
-              "nativeQueryRef": "last_run_status"
+              "queryRef": "public vw_source_collection_history.source_role",
+              "nativeQueryRef": "source_role"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public vw_pipeline_health_latest"
+                      "Entity": "public vw_source_collection_history"
+                    }
+                  },
+                  "Property": "poll_interval_seconds"
+                }
+              },
+              "queryRef": "public vw_source_collection_history.poll_interval_seconds",
+              "nativeQueryRef": "poll_interval_seconds"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_source_collection_history"
+                    }
+                  },
+                  "Property": "run_status"
+                }
+              },
+              "queryRef": "public vw_source_collection_history.run_status",
+              "nativeQueryRef": "run_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_source_collection_history"
+                    }
+                  },
+                  "Property": "health_status"
+                }
+              },
+              "queryRef": "public vw_source_collection_history.health_status",
+              "nativeQueryRef": "health_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_source_collection_history"
                     }
                   },
                   "Property": "records_received"
                 }
               },
-              "queryRef": "public vw_pipeline_health_latest.records_received",
+              "queryRef": "public vw_source_collection_history.records_received",
               "nativeQueryRef": "records_received"
             },
             {
@@ -62,13 +118,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public vw_pipeline_health_latest"
+                      "Entity": "public vw_source_collection_history"
                     }
                   },
                   "Property": "records_inserted"
                 }
               },
-              "queryRef": "public vw_pipeline_health_latest.records_inserted",
+              "queryRef": "public vw_source_collection_history.records_inserted",
               "nativeQueryRef": "records_inserted"
             },
             {
@@ -76,32 +132,131 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public vw_pipeline_health_latest"
+                      "Entity": "public vw_source_collection_history"
                     }
                   },
-                  "Property": "duration_ms"
+                  "Property": "records_updated"
                 }
               },
-              "queryRef": "public vw_pipeline_health_latest.duration_ms",
-              "nativeQueryRef": "duration_ms"
+              "queryRef": "public vw_source_collection_history.records_updated",
+              "nativeQueryRef": "records_updated"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public vw_pipeline_health_latest"
+                      "Entity": "public vw_source_collection_history"
+                    }
+                  },
+                  "Property": "duration_sec"
+                }
+              },
+              "queryRef": "public vw_source_collection_history.duration_sec",
+              "nativeQueryRef": "duration_sec"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_source_collection_history"
                     }
                   },
                   "Property": "last_successful_sync_utc"
                 }
               },
-              "queryRef": "public vw_pipeline_health_latest.last_successful_sync_utc",
+              "queryRef": "public vw_source_collection_history.last_successful_sync_utc",
               "nativeQueryRef": "last_successful_sync_utc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_source_collection_history"
+                    }
+                  },
+                  "Property": "elapsed_seconds"
+                }
+              },
+              "queryRef": "public vw_source_collection_history.elapsed_seconds",
+              "nativeQueryRef": "elapsed_seconds"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_source_collection_history"
+                    }
+                  },
+                  "Property": "run_seq"
+                }
+              },
+              "queryRef": "public vw_source_collection_history.run_seq",
+              "nativeQueryRef": "run_seq"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_source_collection_history"
+                    }
+                  },
+                  "Property": "is_latest"
+                }
+              },
+              "queryRef": "public vw_source_collection_history.is_latest",
+              "nativeQueryRef": "is_latest"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v5.json\",\"background\":\"transparent\",\"padding\":{\"left\":6,\"right\":6,\"top\":6,\"bottom\":6},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"data\":[{\"name\":\"dataset\"},{\"name\":\"latest_cards\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.is_latest == true || datum.run_seq == 1\"},{\"type\":\"collect\",\"sort\":{\"field\":\"source_code\",\"order\":\"ascending\"}},{\"type\":\"window\",\"ops\":[\"row_number\"],\"as\":[\"idx\"]},{\"type\":\"formula\",\"expr\":\"datum.idx - 1\",\"as\":\"col\"},{\"type\":\"formula\",\"expr\":\"datum.elapsed_seconds < 60 ? datum.elapsed_seconds + ''s ago'' : (datum.elapsed_seconds < 3600 ? floor(datum.elapsed_seconds / 60) + ''m ago'' : (datum.elapsed_seconds < 86400 ? floor(datum.elapsed_seconds / 3600) + ''h '' + floor((datum.elapsed_seconds % 3600) / 60) + ''m ago'' : floor(datum.elapsed_seconds / 86400) + ''d '' + floor((datum.elapsed_seconds % 86400) / 3600) + ''h ago''))\",\"as\":\"age_label\"},{\"type\":\"formula\",\"expr\":\"datum.source_code == ''cisa_kev'' ? ''CISA KEV'' : (datum.source_code == ''threatfox'' ? ''ThreatFox'' : ''URLhaus'')\",\"as\":\"short_name\"}]},{\"name\":\"spark_pts\",\"source\":\"dataset\",\"transform\":[{\"type\":\"collect\",\"sort\":{\"field\":\"run_seq\",\"order\":\"descending\"}},{\"type\":\"window\",\"groupby\":[\"source_code\"],\"ops\":[\"row_number\",\"count\"],\"as\":[\"pt_i\",\"pt_n\"]},{\"type\":\"joinaggregate\",\"groupby\":[\"source_code\"],\"fields\":[\"records_received\",\"records_received\"],\"ops\":[\"min\",\"max\"],\"as\":[\"v_min\",\"v_max\"]},{\"type\":\"lookup\",\"from\":\"latest_cards\",\"key\":\"source_code\",\"fields\":[\"source_code\"],\"as\":[\"card\"]},{\"type\":\"formula\",\"expr\":\"datum.pt_n <= 1 ? 0.5 : (datum.pt_i - 1) / (datum.pt_n - 1)\",\"as\":\"rx\"},{\"type\":\"formula\",\"expr\":\"datum.v_max == datum.v_min ? 0.5 : (datum.records_received - datum.v_min) / (datum.v_max - datum.v_min)\",\"as\":\"ry\"}]}],\"scales\":[{\"name\":\"x\",\"type\":\"band\",\"domain\":{\"data\":\"latest_cards\",\"field\":\"col\"},\"range\":\"width\",\"paddingInner\":0.03},{\"name\":\"src_accent\",\"type\":\"ordinal\",\"domain\":[\"cisa_kev\",\"threatfox\",\"urlhaus\"],\"range\":[\"#FFB454\",\"#9B5CFF\",\"#22D3EE\"]},{\"name\":\"status_color\",\"type\":\"ordinal\",\"domain\":[\"HEALTHY\",\"STALE\",\"FAILED\",\"COLLECTING\",\"PARTIAL\"],\"range\":[\"#34D399\",\"#FFB454\",\"#EF4444\",\"#38BDF8\",\"#F59E0B\"]},{\"name\":\"icon_path\",\"type\":\"ordinal\",\"domain\":[\"cisa_kev\",\"threatfox\",\"urlhaus\"],\"range\":[\"M12 2L4 5v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V5l-8-3z\",\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z\",\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"]}],\"marks\":[{\"type\":\"rect\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"x\",\"field\":\"col\"},\"width\":{\"scale\":\"x\",\"band\":1},\"y\":{\"value\":4},\"height\":{\"signal\":\"height - 8\"},\"cornerRadius\":{\"value\":10},\"fill\":{\"value\":\"#1C1C1E\"},\"stroke\":{\"value\":\"#292929\"},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"rect\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.col) + 16\"},\"width\":{\"value\":34},\"y\":{\"value\":18},\"height\":{\"value\":34},\"cornerRadius\":{\"value\":8},\"fill\":{\"scale\":\"src_accent\",\"field\":\"source_code\"},\"fillOpacity\":{\"value\":0.14},\"stroke\":{\"scale\":\"src_accent\",\"field\":\"source_code\"},\"strokeOpacity\":{\"value\":0.45},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"path\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"path\":{\"scale\":\"icon_path\",\"field\":\"source_code\"},\"x\":{\"signal\":\"scale(''x'', datum.col) + 21\"},\"y\":{\"value\":23},\"scaleX\":{\"value\":0.95},\"scaleY\":{\"value\":0.95},\"stroke\":{\"scale\":\"src_accent\",\"field\":\"source_code\"},\"strokeWidth\":{\"value\":1.8},\"fill\":{\"value\":\"transparent\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.col) + 60\"},\"y\":{\"value\":30},\"text\":{\"field\":\"short_name\"},\"fill\":{\"value\":\"#F5F5F5\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fontWeight\":{\"value\":\"bold\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.col) + 60\"},\"y\":{\"value\":48},\"text\":{\"field\":\"source_role\"},\"fill\":{\"value\":\"#A1A1AA\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":10.5}}}},{\"type\":\"rect\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.col) + bandwidth(''x'') - 102\"},\"width\":{\"value\":86},\"y\":{\"value\":21},\"height\":{\"value\":22},\"cornerRadius\":{\"value\":11},\"fill\":{\"scale\":\"status_color\",\"field\":\"health_status\"},\"fillOpacity\":{\"value\":0.14},\"stroke\":{\"scale\":\"status_color\",\"field\":\"health_status\"},\"strokeOpacity\":{\"value\":0.55},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"text\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.col) + bandwidth(''x'') - 59\"},\"y\":{\"value\":33},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"middle\"},\"text\":{\"signal\":\"''\\u25cf '' + datum.health_status\"},\"fill\":{\"scale\":\"status_color\",\"field\":\"health_status\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":10},\"fontWeight\":{\"value\":\"bold\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.col) + 18\"},\"y\":{\"signal\":\"height * 0.44\"},\"text\":{\"signal\":\"format(datum.records_received, '',d'')\"},\"fill\":{\"value\":\"#F5F5F5\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":28},\"fontWeight\":{\"value\":\"bold\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.col) + 18\"},\"y\":{\"signal\":\"height * 0.56\"},\"text\":{\"signal\":\"datum.source_code == ''cisa_kev'' ? ''CVEs in latest sync'' : ''records received (latest run)''\"},\"fill\":{\"value\":\"#A1A1AA\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":10.5}}}},{\"type\":\"group\",\"from\":{\"facet\":{\"name\":\"spark_facet\",\"data\":\"spark_pts\",\"groupby\":\"source_code\"}},\"marks\":[{\"type\":\"area\",\"from\":{\"data\":\"spark_facet\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.card.col) + bandwidth(''x'') * 0.50 + datum.rx * (bandwidth(''x'') * 0.44)\"},\"y\":{\"signal\":\"height * 0.56 - datum.ry * (height * 0.24)\"},\"y2\":{\"signal\":\"height * 0.58\"},\"interpolate\":{\"value\":\"monotone\"},\"fill\":{\"scale\":\"src_accent\",\"field\":\"source_code\"},\"fillOpacity\":{\"value\":0.18}}}},{\"type\":\"line\",\"from\":{\"data\":\"spark_facet\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.card.col) + bandwidth(''x'') * 0.50 + datum.rx * (bandwidth(''x'') * 0.44)\"},\"y\":{\"signal\":\"height * 0.56 - datum.ry * (height * 0.24)\"},\"interpolate\":{\"value\":\"monotone\"},\"stroke\":{\"scale\":\"src_accent\",\"field\":\"source_code\"},\"strokeWidth\":{\"value\":2.2}}}}]},{\"type\":\"text\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.col) + 18\"},\"y\":{\"signal\":\"height * 0.72\"},\"text\":{\"signal\":\"''Inserted: '' + format(datum.records_inserted, '',d'') + ''   \\u2022   Updated: '' + format(datum.records_updated, '',d'')\"},\"fill\":{\"value\":\"#F5F5F5\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":11.5}}}},{\"type\":\"text\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.col) + 18\"},\"y\":{\"signal\":\"height * 0.81\"},\"text\":{\"signal\":\"''Latency: '' + format(datum.duration_sec, ''.2f'') + ''s   \\u2022   Freshness: '' + datum.age_label\"},\"fill\":{\"scale\":\"src_accent\",\"field\":\"source_code\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":11.5},\"fontWeight\":{\"value\":\"600\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.col) + 18\"},\"y\":{\"signal\":\"height - 28\"},\"text\":{\"signal\":\"''Last sync: '' + timeFormat(toDate(datum.last_successful_sync_utc), ''%Y-%m-%d %H:%M UTC'') + ''   \\u2022   Poll: '' + (datum.poll_interval_seconds >= 3600 ? (datum.poll_interval_seconds / 3600) + ''h'' : (datum.poll_interval_seconds / 60) + ''m'')\"},\"fill\":{\"value\":\"#A1A1AA\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":10.5}}}},{\"type\":\"rect\",\"from\":{\"data\":\"latest_cards\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"scale(''x'', datum.col) + 16\"},\"width\":{\"signal\":\"bandwidth(''x'') - 32\"},\"y\":{\"signal\":\"height - 14\"},\"height\":{\"value\":4},\"cornerRadius\":{\"value\":2},\"fill\":{\"scale\":\"src_accent\",\"field\":\"source_code\"}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
